@@ -1,163 +1,138 @@
-# Revoria
+# Levoria
 
-> 🚀 The most powerful Modrinth launcher fork for users who want full control, clean UX, and zero bloat.
+> A modern Minecraft launcher focused on performance, customization, and giving users complete control over their experience.
 
-## 📚 Navigation
+# About
 
-- [✨ About](#-about)
-- [🔥 Why Revoria](#-why-revoria)
-- [⚙️ Core Features](#-core-features)
-- [🖼️ Screenshots](#️-screenshots)
-- [📦 Install](#-install)
-- [🚀 Getting Started](#-getting-started)
-- [🤖 Ollama API Key (AI Crash Checker)](#-ollama-api-key-ai-crash-checker)
-- [🔗 Project Links](#-project-links)
-- [🙏 Credits](#-credits)
-- [⚠️ Disclaimer](#-disclaimer)
-- [💸 Support the Author](#-support-the-author)
-
-## 🌍 Other Languages
-
-- [Русский](readme/ru_ru/README.md)
+**Levoria** is a Minecraft launcher built upon the work of **Revoria**, which itself originated as a fork of **AstralRinth**. Which adds a QoL features!
+(It actually works on linux)
 
 ---
 
-## ✨ About
+# Why Levoria
 
-**Revoria** is a heavily upgraded launcher based on the Modrinth / Theseus ecosystem, focused on practical features for players, modpack builders, and power users.
+Levoria is designed for users who want:
 
-Maintained by **sawiq**.
-
-- Repo: https://github.com/imsawiq/Revoria
-- Releases: https://github.com/imsawiq/Revoria/releases
-
----
-
-## 🔥 Why Revoria
-
-Revoria is made for users who want:
-
-- 🎨 a cleaner and more modern launcher UI;
-- 🛠️ more control over memory, profiles, and launcher behavior;
-- 📦 CurseForge support next to Modrinth flows;
-- 🌐 strong Russian localization with future language expansion;
-- 🤖 built-in AI crash-log analysis;
-- 🔐 offline authentication support;
-- 🚫 no ads;
-- ⚡ quality-of-life upgrades across the whole launcher.
+* A clean and modern interface.
+* Greater control over launcher behavior and game instances.
+* Support for multiple content providers.
+* Powerful instance management tools.
+* Built-in crash log analysis.
+* Offline account support.
+* Cross-platform compatibility.
+* A launcher without unnecessary clutter.
 
 ---
 
-## ⚙️ Core Features
+# Core Features
 
-- 🎨 Fully refreshed launcher design.
-- 🧠 Improved memory management tools.
-- 📦 CurseForge content support.
-- 🌐 Full Russian localization support, with more languages planned.
-- 🤖 AI Crash Log Checker with Ollama API support.
-- 🖼️ Screenshots tab support in instances/builds.
-- 🔄 File synchronization across multiple builds.
-- 🔐 Offline auth support.
-- 🚫 No ads.
-- 🎮 Discord Rich Presence support.
-
----
-
-## 🔄 File Sync
-
-**Synchronization** lets you use one shared folder or file across all your builds at the same time.
-
-For example, you can make these shared:
-
-- resource packs;
-- shaders;
-- config files and settings;
-- other files you do not want to duplicate between instances.
-
-This means changes made in one place appear in the other builds too, while extra copies do not waste disk space.
+* Modern, redesigned launcher interface.
+* Advanced instance management.
+* Memory and Java configuration tools.
+* Support for Modrinth content.
+* CurseForge content support.
+* Built-in AI crash log analysis.
+* Screenshot management.
+* Shared file synchronization between instances.
+* Offline account support.
+* Discord Rich Presence integration.
+* Cross-platform support for Windows, Linux, and macOS.
 
 ---
 
-## 🖼️ Screenshots
+# File Synchronization
 
-### Main UI
+Levoria includes optional file synchronization, allowing multiple instances to share the same files or folders.
 
-![Revoria Main UI](readme/assets/main-ui.png)
+This is useful for sharing:
 
-### Discover / Content Browser
+* Resource packs
+* Shader packs
+* Configuration files
+* Saves (when appropriate)
+* Other commonly reused files
 
-![Discover Content](readme/assets/discover-content.png)
-
----
-
-## 📦 Install
-
-1. Open releases: https://github.com/imsawiq/Revoria/releases
-2. Download the artifact for your OS.
-3. Install and run.
-
-### Artifacts
-
-- `.msi` / `.exe` - Windows
-- `.dmg` - macOS
-- `.deb` - Linux
+By sharing files instead of duplicating them, updates only need to be made once while reducing unnecessary disk usage.
 
 ---
 
-## 🚀 Getting Started
+# Screenshots
 
-1. Launch Revoria.
-2. Sign in with a Microsoft account **or** use offline account mode.
-3. Create or select an instance.
-4. Install mods, resource packs, and shaders from supported providers.
-5. Enable sync for shared folders/files if needed.
-6. Play.
+## Main Interface
 
----
+![Levoria Main UI](readme/assets/main-ui.png)
 
-## 🤖 Ollama API Key (AI Crash Checker)
+## Content Browser
 
-To use the built-in AI crash analysis:
-
-1. Sign in at https://ollama.com/
-2. Open the keys page: https://ollama.com/settings/keys
-3. Press **Add API Key**
-4. Copy the key and paste it into `Revoria -> Crash Log Checker -> API key`
+![Content Browser](readme/assets/discover-content.png)
 
 ---
 
-## 🔗 Project Links
+# Installation
 
-- GitHub: https://github.com/imsawiq/Revoria
-- Releases: https://github.com/imsawiq/Revoria/releases
-- Support channel: https://t.me/sawiq
+Download the latest release from the project's Releases page for your operating system and follow the installer instructions.
 
----
+Supported platforms:
 
-## 🙏 Credits
-
-Revoria is based on the AstralRinth app codebase and its evolution of the Theseus / Modrinth launcher stack.
-
-Reference release:
-
-- https://git.astralium.su/didirus/AstralRinth
+* Windows (.msi / .exe)
+* macOS (.dmg)
+* Linux (.deb)
 
 ---
 
-## ⚠️ Disclaimer
+# Getting Started
 
-- Revoria is provided for educational, testing, and customization purposes.
-- We do not endorse piracy. Please support Minecraft and related creators by using legal licenses where required.
-- Third-party content, APIs, and platforms remain property of their respective owners.
+1. Launch Levoria.
+2. Sign in with a Microsoft account or use Offline Mode.
+3. Create or import a Minecraft instance.
+4. Install mods, resource packs, and shader packs from supported providers.
+5. Configure optional shared folders if desired.
+6. Launch and play.
 
 ---
 
-## 💸 Support the Author
+# AI Crash Analysis
 
-If you want to support development:
+Levoria can analyze Minecraft crash logs using Ollama-compatible APIs.
 
-https://www.donationalerts.com/r/sawiq
+To configure it:
 
-USDT TRC20 - TPHqfb18BAqX7wegakp7sv8e4WWWTuJ4rM
+1. Create an API key through your Ollama-compatible provider.
+2. Open **Settings → Crash Analysis**.
+3. Paste your API key.
+4. Save your settings.
 
-TON - UQArPRrBLhA3GCyhZt0LUU3AGWsBl6l_L2v9gBUmls3HQyoq
+---
+
+# Project Links
+
+* GitHub: *(Add repository URL)*
+* Releases: *(Add releases URL)*
+* Issue Tracker: *(Add issues URL)*
+
+---
+
+# Credits
+
+Levoria builds upon years of community work.
+
+Project lineage:
+
+* **Levoria**
+
+  * based on **Revoria**
+
+    * based on **AstralRinth**
+
+      * built upon the Theseus / Modrinth launcher ecosystem
+
+We thank the developers and contributors of each project whose work made Levoria possible.
+
+---
+
+# Disclaimer
+
+* Levoria is an independent community project.
+* Levoria is not affiliated with or endorsed by Modrinth, AstralRinth, Mojang Studios, or Microsoft.
+* Minecraft is a trademark of Mojang Studios.
+* Third-party services, APIs, and content providers remain the property of their respective owners.
