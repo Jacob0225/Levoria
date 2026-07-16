@@ -34,9 +34,8 @@ Levoria is designed for users who want:
 * Built-in AI crash log analysis.
 * Screenshot management.
 * Shared file synchronization between instances.
-* Offline account support.
 * Discord Rich Presence integration.
-* Cross-platform support for Windows, Linux, and macOS.
+* Cross-platform support for Windows, and Linux.
 
 ---
 
@@ -75,8 +74,7 @@ Download the latest release from the project's Releases page for your operating 
 Supported platforms:
 
 * Windows (.msi / .exe)
-* macOS (.dmg)
-* Linux (.deb)
+* Linux (.deb / .Appimage)
 
 ---
 
@@ -106,9 +104,9 @@ To configure it:
 
 # Project Links
 
-* GitHub: *(Add repository URL)*
-* Releases: *(Add releases URL)*
-* Issue Tracker: *(Add issues URL)*
+* GitHub: *https://github.com/Jacob0225/Levoria*
+* Releases: *https://github.com/Jacob0225/Levoria/releases*
+* Issue Tracker: *https://github.com/Jacob0225/Levoria/issues*
 
 ---
 
