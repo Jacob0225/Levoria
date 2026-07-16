@@ -134,3 +134,5 @@ We thank the developers and contributors of each project whose work made Levoria
 * Levoria is not affiliated with or endorsed by Modrinth, AstralRinth, Mojang Studios, or Microsoft.
 * Minecraft is a trademark of Mojang Studios.
 * Third-party services, APIs, and content providers remain the property of their respective owners.
+
+This was ported fully by a LLM to Electron so it could run on Linux I did little to no coding
