@@ -225,6 +225,15 @@ const isBulkOperating = ref(false)
 const isInstanceBusy = computed(() => props.instance?.install_stage !== 'installed')
 const isPackLocked = computed(() => props.instance?.linked_data?.locked ?? false)
 
+const defaultContentFilter = computed<string | null>(() => {
+	const available = new Set(mergedProjects.value.map((item) => item.project_type))
+	const priorities =
+		props.instance.loader === 'vanilla'
+			? ['datapack', 'resourcepack', 'shader', 'mod']
+			: ['mod', 'datapack', 'resourcepack', 'shader']
+	return priorities.find((type) => available.has(type)) ?? available.values().next().value ?? null
+})
+
 const shareModal = ref<InstanceType<typeof ShareModalWrapper> | null>()
 const exportModal = ref(null)
 const contentUpdaterModal = ref<InstanceType<typeof ContentUpdaterModal> | null>()
@@ -827,6 +836,7 @@ provideContentManager({
 	isBulkOperating,
 	getItemId: (item) => item.file_name,
 	contentTypeLabel: ref('project'),
+	defaultContentFilter,
 	toggleEnabled: toggleDisableMod,
 	bulkEnableItems: (items) => bulkToggleMods(items),
 	bulkDisableItems: (items) => bulkToggleMods(items),

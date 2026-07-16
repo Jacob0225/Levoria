@@ -754,6 +754,16 @@ pub async fn run(
         .await?
         .ok_or_else(|| crate::ErrorKind::NoCredentialsError.as_error())?;
 
+    if !default_account
+        .account_type
+        .eq_ignore_ascii_case("microsoft")
+    {
+        return Err(crate::ErrorKind::OtherError(
+            "Sign in with a Microsoft account before playing.".to_string(),
+        )
+        .as_error());
+    }
+
     run_credentials(path, &default_account, quick_play_type).await
 }
 

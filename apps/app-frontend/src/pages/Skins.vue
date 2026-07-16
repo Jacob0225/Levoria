@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
 	EditIcon,
+	CopyIcon,
 	ExcitedRinthbot,
 	LogInIcon,
 	PlusIcon,
@@ -34,6 +35,7 @@ import { generateSkinPreviews, skinBlobUrlMap } from '@/helpers/rendering/batch-
 import { get as getSettings } from '@/helpers/settings.ts'
 import type { Cape, Skin, SkinTextureUrl } from '@/helpers/skins.ts'
 import {
+	add_and_equip_custom_skin,
 	equip_skin,
 	filterDefaultSkins,
 	filterSavedSkins,
@@ -112,6 +114,14 @@ const messages = defineMessages({
 		id: 'skins.action.edit',
 		defaultMessage: 'Edit',
 	},
+	duplicate: {
+		id: 'skins.action.duplicate',
+		defaultMessage: 'Duplicate',
+	},
+	duplicateSkinAria: {
+		id: 'skins.action.duplicate-skin.aria',
+		defaultMessage: 'Duplicate skin',
+	},
 	deleteSkinAria: {
 		id: 'skins.action.delete-skin.aria',
 		defaultMessage: 'Delete skin',
@@ -131,7 +141,7 @@ const messages = defineMessages({
 	signInDescription: {
 		id: 'skins.sign-in.description',
 		defaultMessage:
-			'Please sign into your Minecraft account to use the skin management features of the Modrinth app.',
+			'Please sign into your Minecraft account to use the skin management features of Levoria.',
 	},
 	signIn: {
 		id: 'skins.action.sign-in',
@@ -155,8 +165,9 @@ const currentUser = ref<Account | undefined>(undefined)
 const currentUserId = ref<string | undefined>(undefined)
 
 const isAccountsLoginDisabled = computed(() => {
-	const rawState = (accountsCard?.value as { microsoftLoginDisabled?: boolean | Ref<boolean> } | null)
-		?.microsoftLoginDisabled
+	const rawState = (
+		accountsCard?.value as { microsoftLoginDisabled?: boolean | Ref<boolean> } | null
+	)?.microsoftLoginDisabled
 
 	if (typeof rawState === 'object' && rawState !== null && 'value' in rawState) {
 		return Boolean(rawState.value)
@@ -278,6 +289,22 @@ async function changeSkin(newSkin: Skin) {
 		} else {
 			handleError(error as Error)
 		}
+	}
+}
+
+async function duplicateSkin(skin: Skin) {
+	try {
+		const texture = await normalize_skin_texture(skin.texture)
+		const variant = skin.variant === 'UNKNOWN' ? 'CLASSIC' : skin.variant
+		const cape = skin.cape_id ? capes.value.find((item) => item.id === skin.cape_id) : undefined
+		await add_and_equip_custom_skin(texture, variant, cape)
+		await Promise.all([loadCapes(), loadSkins()])
+
+		if (accountsCard.value) {
+			await accountsCard.value.refreshValues()
+		}
+	} catch (error) {
+		handleError(error as Error)
 	}
 }
 
@@ -436,7 +463,9 @@ onMounted(async () => {
 		<div class="preview-panel skin-panel">
 			<h1 class="m-0 text-2xl font-bold flex items-center gap-2">
 				{{ formatMessage(messages.skinsTitle) }}
-				<span class="text-sm font-bold px-2 bg-brand-highlight text-brand rounded-full">{{ formatMessage(messages.beta) }}</span>
+				<span class="text-sm font-bold px-2 bg-brand-highlight text-brand rounded-full">{{
+					formatMessage(messages.beta)
+				}}</span>
 			</h1>
 			<div class="preview-container skin-preview-surface">
 				<SkinPreviewRenderer
@@ -506,6 +535,13 @@ onMounted(async () => {
 									<EditIcon /> {{ formatMessage(messages.edit) }}
 								</Button>
 								<Button
+									:aria-label="formatMessage(messages.duplicateSkinAria)"
+									class="pointer-events-auto skin-overlay-button"
+									@click.stop="() => duplicateSkin(skin)"
+								>
+									<CopyIcon /> {{ formatMessage(messages.duplicate) }}
+								</Button>
+								<Button
 									v-show="!skin.is_equipped"
 									:v-tooltip="formatMessage(messages.deleteSkinTooltip)"
 									:aria-label="formatMessage(messages.deleteSkinAria)"
@@ -523,7 +559,9 @@ onMounted(async () => {
 			</section>
 
 			<section class="flex flex-col gap-2 mt-6">
-				<h2 class="text-lg font-bold m-0 text-primary">{{ formatMessage(messages.defaultSkins) }}</h2>
+				<h2 class="text-lg font-bold m-0 text-primary">
+					{{ formatMessage(messages.defaultSkins) }}
+				</h2>
 				<div class="skin-card-grid">
 					<div
 						v-for="skin in defaultSkins"
@@ -537,7 +575,17 @@ onMounted(async () => {
 							:selected="selectedSkin === skin"
 							:tooltip="skin.name"
 							@select="changeSkin(skin)"
-						/>
+						>
+							<template #overlay-buttons>
+								<Button
+									:aria-label="formatMessage(messages.duplicateSkinAria)"
+									class="pointer-events-auto skin-overlay-button"
+									@click.stop="() => duplicateSkin(skin)"
+								>
+									<CopyIcon /> {{ formatMessage(messages.duplicate) }}
+								</Button>
+							</template>
+						</SkinButton>
 					</div>
 				</div>
 			</section>
@@ -550,7 +598,7 @@ onMounted(async () => {
 		>
 			<img
 				:src="ExcitedRinthbot"
-				alt="Excited Modrinth Bot"
+				alt="Excited Levoria mascot"
 				class="absolute -top-28 right-8 md:right-20 h-28 w-auto"
 			/>
 			<div class="skins-beta-glow absolute top-0 left-0 w-full h-[1px] opacity-40"></div>
@@ -618,8 +666,16 @@ $skin-card-gap: 4px;
 	position: absolute;
 	inset: 0;
 	background:
-		radial-gradient(700px 220px at 10% 0%, color-mix(in srgb, var(--color-brand) 9%, white 4%), transparent 60%),
-		radial-gradient(520px 240px at 90% 0%, color-mix(in srgb, var(--color-brand) 12%, transparent), transparent 62%);
+		radial-gradient(
+			700px 220px at 10% 0%,
+			color-mix(in srgb, var(--color-brand) 9%, white 4%),
+			transparent 60%
+		),
+		radial-gradient(
+			520px 240px at 90% 0%,
+			color-mix(in srgb, var(--color-brand) 12%, transparent),
+			transparent 62%
+		);
 	opacity: 0.9;
 	pointer-events: none;
 }
@@ -741,5 +797,4 @@ $skin-card-gap: 4px;
 	);
 	box-shadow: 0 0 18px color-mix(in srgb, var(--color-brand) 28%, transparent);
 }
-
 </style>

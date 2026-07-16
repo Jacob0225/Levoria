@@ -12,7 +12,7 @@ const messages = defineMessages({
 	},
 	launcherLanguageDescription: {
 		id: 'settings.appearance.launcher-language.description',
-		defaultMessage: 'Select the language used by Revoria UI.',
+		defaultMessage: 'Select the language used by Levoria UI.',
 	},
 	languageNote: {
 		id: 'settings.language.note',

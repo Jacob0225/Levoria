@@ -1,0 +1,38 @@
+[package]
+name = "revoria-sidecar"
+version = "1.9.4"
+edition.workspace = true
+description = "Headless JSON-RPC sidecar exposing the Revoria (theseus) backend to the Electron shell"
+license = "GPL-3.0-only"
+
+[[bin]]
+name = "revoria-sidecar"
+path = "src/main.rs"
+
+[dependencies]
+theseus = { workspace = true, features = ["sidecar"] } # Built WITHOUT the "tauri" feature so it runs headless; the "sidecar" feature relays events to stdout
+ariadne = { workspace = true }
+daedalus = { workspace = true }
+tokio = { workspace = true, features = ["io-std", "io-util", "macros", "rt-multi-thread", "sync", "time"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true, features = ["serde", "v4"] }
+chrono = { workspace = true }
+reqwest = { workspace = true, features = ["json", "rustls-tls-webpki-roots", "socks"] }
+path-util = { workspace = true }
+urlencoding = { workspace = true }
+url = { workspace = true }
+futures-util = { workspace = true }
+same-file = "1.0.6"
+junction = "1.2.0"
+arboard = { workspace = true }
+image = { workspace = true, features = ["ico", "jpeg", "png", "webp"] }
+dashmap = { workspace = true }
+paste = { workspace = true }
+serde_with = { workspace = true }
+either = { workspace = true }
+enumset = { workspace = true, features = ["serde"] }
+
+[lints]
+workspace = true

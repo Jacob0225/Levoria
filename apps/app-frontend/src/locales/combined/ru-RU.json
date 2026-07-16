@@ -159,7 +159,7 @@
 		"defaultMessage": "{date, date, long} в {time, time, short}"
 	},
 	"instance.logs.share.text": {
-		"message": "Посмотрите лог сборки из Revoria"
+		"message": "Посмотрите лог сборки из Levoria"
 	},
 	"instance.logs.share.open-link": {
 		"message": "Открыть ссылку"
@@ -246,7 +246,7 @@
 		"defaultMessage": "Владелец проекта"
 	},
 	"servers.region.region-unsupported": {
-		"defaultMessage": "Нет нужного региона? <link>Расскажите, где запустить Modrinth Servers дальше!</link>"
+		"defaultMessage": "Нет нужного региона? <link>Расскажите, где запустить Levoria Servers дальше!</link>"
 	},
 	"copy-address": {
 		"message": "Копировать адрес"
@@ -345,7 +345,7 @@
 		"defaultMessage": "Выбрать план"
 	},
 	"nags.add-links.description": {
-		"defaultMessage": "Добавьте релевантные ссылки, ведущие за пределы Modrinth, например на исходный код, трекер проблем или сервер Discord."
+		"defaultMessage": "Добавьте релевантные ссылки, ведущие за пределы Levoria, например на исходный код, трекер проблем или сервер Discord."
 	},
 	"instances.updater-modal.header": {
 		"defaultMessage": "Обновить версию"
@@ -474,7 +474,7 @@
 		"message": "Вы уверены, что хотите удалить этот скин?"
 	},
 	"settings.appearance.launcher-language.description": {
-		"message": "Выберите язык интерфейса Revoria."
+		"message": "Выберите язык интерфейса Levoria."
 	},
 	"error-modal.migration.text-3": {
 		"message": "Почему? Автоматическая конвертация окончаний строк в Git и различия между ОС могут вызывать такие несоответствия во время сборки."
@@ -678,7 +678,7 @@
 		"defaultMessage": "Пользовательский"
 	},
 	"app.survey.body.secondary": {
-		"message": "Эти отзывы попадут напрямую команде Modrinth и помогут в будущих обновлениях!"
+		"message": "Эти отзывы попадут напрямую команде Levoria и помогут в будущих обновлениях!"
 	},
 	"instance.logs.crash.api-tutorial.step1": {
 		"message": "Авторизуйтесь на https://ollama.com/"
@@ -693,7 +693,7 @@
 		"defaultMessage": "Укажите в описании обычный и альтернативный текст для изображений, чтобы сделать его доступным для средств чтения с экрана и при медленном интернете."
 	},
 	"error-modal.minecraft-auth.hosts-text-start": {
-		"message": "Revoria попытался подключиться к сервисам Microsoft / Xbox / Minecraft, но удалённый сервер отклонил соединение. Это может означать, что сервисы заблокированы в файле hosts. Перейдите в"
+		"message": "Levoria попытался подключиться к сервисам Microsoft / Xbox / Minecraft, но удалённый сервер отклонил соединение. Это может означать, что сервисы заблокированы в файле hosts. Перейдите в"
 	},
 	"error-modal.migration.fix-success": {
 		"message": "✅ Исправление миграции успешно применено. Перезапустите лаунчер и попробуйте снова войти в игру :)"
@@ -705,7 +705,7 @@
 		"defaultMessage": "Починить"
 	},
 	"app.update-toast.body.metered": {
-		"message": "Revoria v{version} доступен для скачивания! Используется лимитное подключение, поэтому скачивание не началось автоматически."
+		"message": "Levoria v{version} доступен для скачивания! Используется лимитное подключение, поэтому скачивание не началось автоматически."
 	},
 	"settings.display.theme.light": {
 		"defaultMessage": "Светлая"
@@ -1038,7 +1038,7 @@
 		"defaultMessage": "Обновить проекты"
 	},
 	"app.home.welcome.new": {
-		"message": "Добро пожаловать в Revoria"
+		"message": "Добро пожаловать в Levoria"
 	},
 	"instance.settings.tabs.general.duplicate-instance.description": {
 		"message": "Создаёт копию сборки, включая миры, настройки, моды и т. д."
@@ -1188,7 +1188,7 @@
 		"defaultMessage": "Большие биомы"
 	},
 	"settings.resource.app-cache.description": {
-		"message": "Revoria хранит кэш данных для ускорения загрузки. Его можно очистить, чтобы принудительно перезагрузить данные. Это может временно замедлить приложение."
+		"message": "Levoria хранит кэш данных для ускорения загрузки. Его можно очистить, чтобы принудительно перезагрузить данные. Это может временно замедлить приложение."
 	},
 	"settings.appearance.default-landing.description": {
 		"message": "Выберите страницу, которая открывается при запуске лаунчера."
@@ -1215,7 +1215,7 @@
 		"defaultMessage": "Сделайте название понятным"
 	},
 	"error-modal.no-loader-text": {
-		"message": "Revoria не смог найти версию загрузчика для этой сборки."
+		"message": "Levoria не смог найти версию загрузчика для этой сборки."
 	},
 	"nags.feature-gallery-image.description": {
 		"defaultMessage": "Выделенное изображение в галерее часто создаёт первое впечатление о проекте."
@@ -1269,13 +1269,13 @@
 		"defaultMessage": "Укажите одно разрешение"
 	},
 	"error-modal.minecraft-auth.network-text-start": {
-		"message": "Похоже, у Revoria возникли проблемы с подключением к серверам Microsoft. Чаще всего это связано с нестабильным соединением, поэтому попробуйте снова. Если проблема не исчезнет, выполните шаги из"
+		"message": "Похоже, у Levoria возникли проблемы с подключением к серверам Microsoft. Чаще всего это связано с нестабильным соединением, поэтому попробуйте снова. Если проблема не исчезнет, выполните шаги из"
 	},
 	"button.next": {
 		"defaultMessage": "Далее"
 	},
 	"settings.display.theme.description": {
-		"defaultMessage": "Выберите тему для Modrinth на этом устройстве."
+		"defaultMessage": "Выберите тему для Levoria на этом устройстве."
 	},
 	"project.settings.members.title": {
 		"defaultMessage": "Участники"
@@ -1314,7 +1314,7 @@
 		"message": "Показать больше плащей"
 	},
 	"error-modal.state-init-text": {
-		"message": "Revoria не удалось корректно загрузиться. Причиной может быть повреждённый файл или отсутствие важных файлов приложения."
+		"message": "Levoria не удалось корректно загрузиться. Причиной может быть повреждённый файл или отсутствие важных файлов приложения."
 	},
 	"search.filter_type.game_version": {
 		"defaultMessage": "Версия игры"
@@ -1437,7 +1437,7 @@
 		"message": "Название"
 	},
 	"instance.settings.tabs.installation.no-modpack-found": {
-		"message": "Не удалось найти сборку на Modrinth, с которой связано установленное содержимое."
+		"message": "Не удалось найти сборку на Levoria, с которой связано установленное содержимое."
 	},
 	"button.unfollow": {
 		"defaultMessage": "Отписаться"
@@ -1878,7 +1878,7 @@
 		"message": "Отменить запрос"
 	},
 	"app.survey.title": {
-		"message": "Привет, пользователь Modrinth!"
+		"message": "Привет, пользователь Levoria!"
 	},
 	"project.metadata.publication-date": {
 		"message": "Дата публикации"
@@ -1962,7 +1962,7 @@
 		"message": "Нажмите F2 в игре, чтобы сделать скриншот"
 	},
 	"skins.sign-in.description": {
-		"message": "Войдите в аккаунт Minecraft, чтобы пользоваться управлением скинами в приложении Modrinth."
+		"message": "Войдите в аккаунт Minecraft, чтобы пользоваться управлением скинами в приложении Levoria."
 	},
 	"label.available": {
 		"defaultMessage": "{amount} доступно."
@@ -2325,7 +2325,7 @@
 		"message": "Скоро"
 	},
 	"omorphia.component.badge.label.modrinth-team": {
-		"defaultMessage": "Команда Modrinth"
+		"defaultMessage": "Команда Levoria"
 	},
 	"app.nav.servers": {
 		"message": "Сервера"
@@ -2337,7 +2337,7 @@
 		"message": "Главная"
 	},
 	"instance.settings.tabs.installation.unlink.description": {
-		"message": "Установленное содержимое связано со сборкой на Modrinth, что блокирует возможность менять версии игры, модов или загрузчик. Нажатие на кнопку ниже необратимо разрушит эту связь."
+		"message": "Установленное содержимое связано со сборкой на Levoria, что блокирует возможность менять версии игры, модов или загрузчик. Нажатие на кнопку ниже необратимо разрушит эту связь."
 	},
 	"servers.purchase.step.review.title": {
 		"defaultMessage": "Проверка"
@@ -2346,7 +2346,7 @@
 		"defaultMessage": "Приватная"
 	},
 	"settings.privacy.telemetry.description": {
-		"message": "Modrinth собирает обезличенную аналитику и данные использования для улучшения пользовательского опыта. Если отключить эту опцию, ваши данные больше не будут собираться."
+		"message": "Levoria собирает обезличенную аналитику и данные использования для улучшения пользовательского опыта. Если отключить эту опцию, ваши данные больше не будут собираться."
 	},
 	"button.unlink-modpack": {
 		"message": "Отвязать модпак"
@@ -2775,7 +2775,7 @@
 		"defaultMessage": "Включить"
 	},
 	"settings.appearance.color-theme.description": {
-		"message": "Выберите предпочитаемую цветовую тему для Revoria."
+		"message": "Выберите предпочитаемую цветовую тему для Levoria."
 	},
 	"error-modal.migration.fix-unix-button": {
 		"message": "Применить исправление для Unix-подобных систем (Debian, Ubuntu, macOS и др.)"
@@ -2859,7 +2859,7 @@
 		"message": "Логи"
 	},
 	"app.revoria-update.body": {
-		"message": "Revoria v{latestVersion} уже вышла на GitHub. Сейчас у вас v{currentVersion}."
+		"message": "Levoria v{latestVersion} уже вышла на GitHub. Сейчас у вас v{currentVersion}."
 	},
 	"nags.multiple-resolution-tags.description": {
 		"defaultMessage": "{count, plural, one {Выбран # тег} few {Выбрано # тега} many {Выбрано # тегов} other {Выбрано # тега}} разрешения ({tags}). Рекомендуется оставить один тег с основным разрешением."
@@ -3183,10 +3183,10 @@
 		"defaultMessage": "Необязателен для обоих; работает лучше при установке на обе стороны"
 	},
 	"error-modal.directory-read-only-text": {
-		"message": "Похоже, Revoria не может записывать в выбранную папку. Измените права доступа и попробуйте снова или отмените смену папки."
+		"message": "Похоже, Levoria не может записывать в выбранную папку. Измените права доступа и попробуйте снова или отмените смену папки."
 	},
 	"settings.privacy.discord-rpc.description": {
-		"message": "Управляет интеграцией Discord Rich Presence. Если отключить, «Modrinth» больше не будет отображаться как используемая вами игра или приложение в профиле Discord."
+		"message": "Управляет интеграцией Discord Rich Presence. Если отключить, «Levoria» больше не будет отображаться как используемая вами игра или приложение в профиле Discord."
 	},
 	"label.notifications": {
 		"defaultMessage": "Уведомления"
@@ -3303,7 +3303,7 @@
 		"message": "Поделиться сборкой"
 	},
 	"app.update-toast.body.download-complete": {
-		"message": "Revoria v{version} полностью загружена. Перезапустите лаунчер сейчас, чтобы применить обновление, или оно установится автоматически при закрытии."
+		"message": "Levoria v{version} полностью загружена. Перезапустите лаунчер сейчас, чтобы применить обновление, или оно установится автоматически при закрытии."
 	},
 	"settings.appearance.default-landing.home": {
 		"message": "Главная"
@@ -3513,7 +3513,7 @@
 		"defaultMessage": "Край/область"
 	},
 	"error-modal.title.state-init": {
-		"message": "Ошибка инициализации Revoria"
+		"message": "Ошибка инициализации Levoria"
 	},
 	"project.install.installing": {
 		"message": "Установка..."
@@ -3600,7 +3600,7 @@
 		"defaultMessage": "Названия файлов"
 	},
 	"error-modal.migration.backup-text": {
-		"message": "Если шаги выше не помогли, можно сохранить копию файла app.db в безопасное место, например %appdata%\\Roaming\\Revoria на Windows или ~/Library/Application Support/Revoria на macOS, затем удалить исходный файл и дать приложению создать базу заново. Это может привести к потере данных внутри приложения, поэтому обязательно сделайте резервную копию данных лаунчера перед применением этих исправлений."
+		"message": "Если шаги выше не помогли, можно сохранить копию файла app.db в безопасное место, например %appdata%\\Roaming\\Levoria на Windows или ~/Library/Application Support/Levoria на macOS, затем удалить исходный файл и дать приложению создать базу заново. Это может привести к потере данных внутри приложения, поэтому обязательно сделайте резервную копию данных лаунчера перед применением этих исправлений."
 	},
 	"instance.settings.tabs.java.java-installation": {
 		"message": "Расположение Java"
@@ -3747,7 +3747,7 @@
 		"message": "Папка"
 	},
 	"settings.privacy.personalized-ads.description": {
-		"message": "Рекламный провайдер Modrinth, Aditude, показывает рекламу на основе ваших предпочтений. Если отключить эту опцию, персонализированная реклама больше не будет показываться."
+		"message": "Рекламный провайдер Levoria, Aditude, показывает рекламу на основе ваших предпочтений. Если отключить эту опцию, персонализированная реклама больше не будет показываться."
 	},
 	"search.filter_type.environment.server": {
 		"defaultMessage": "Сервер"
@@ -3807,7 +3807,7 @@
 		"message": "Предустановки"
 	},
 	"app.survey.body": {
-		"message": "Не могли бы вы ответить на пару вопросов о вашем опыте с Revoria?"
+		"message": "Не могли бы вы ответить на пару вопросов о вашем опыте с Levoria?"
 	},
 	"syncing.how-it-works": {
 		"message": "При включении существующие данные переносятся в общую папку синхронизации, а пути в сборках заменяются ссылками."
@@ -3996,7 +3996,7 @@
 		"defaultMessage": "Платформы"
 	},
 	"app.update-toast.body": {
-		"message": "Revoria v{version} готов к установке! Перезапустите приложение, чтобы обновить его, или оно обновится автоматически при закрытии."
+		"message": "Levoria v{version} готов к установке! Перезапустите приложение, чтобы обновить его, или оно обновится автоматически при закрытии."
 	},
 	"button.continue": {
 		"defaultMessage": "Продолжить"
@@ -4056,7 +4056,7 @@
 		"defaultMessage": "Контент не найден"
 	},
 	"error-modal.directory-move-generic-text": {
-		"message": "Revoria не может перенести данные в выбранную новую папку. Обратитесь в поддержку или отмените смену папки."
+		"message": "Levoria не может перенести данные в выбранную новую папку. Обратитесь в поддержку или отмените смену папки."
 	},
 	"payment-method.gift-card": {
 		"defaultMessage": "Подарочная карта"
@@ -4488,7 +4488,7 @@
 		"message": "Отправить команду"
 	},
 	"console.base.server-empty.top": {
-		"message": "Добро пожаловать на ваш сервер Modrinth!"
+		"message": "Добро пожаловать на ваш сервер Levoria!"
 	},
 	"console.base.server-empty.bottom": {
 		"message": "Нажмите зелёную кнопку запуска, чтобы включить сервер!"
@@ -4533,7 +4533,7 @@
 		"message": "Сменить версию"
 	},
 	"app.revoria-update.header": {
-		"message": "Доступен новый релиз Revoria!"
+		"message": "Доступен новый релиз Levoria!"
 	},
 	"settings.default-instance.java-arguments.title": {
 		"message": "Аргументы Java"
@@ -4632,7 +4632,7 @@
 		"message": "Модпак"
 	},
 	"project.recent-plays.tooltip": {
-		"message": "{count} {countPlural, plural, one {recent play} other {recent plays}} на Modrinth за последние 2 недели"
+		"message": "{count} {countPlural, plural, one {recent play} other {recent plays}} на Levoria за последние 2 недели"
 	},
 	"tag.category.items": {
 		"message": "Предметы"
@@ -4800,7 +4800,7 @@
 		"message": "Core Shaders"
 	},
 	"modal.open-in-app.why-use": {
-		"message": "Зачем использовать Modrinth App"
+		"message": "Зачем использовать Levoria"
 	},
 	"payment-method.unionpay": {
 		"message": "UnionPay"
@@ -5733,7 +5733,7 @@
 		"defaultMessage": "Пожалуйста, просмотрите варианты ниже"
 	},
 	"modal.open-in-app.title": {
-		"defaultMessage": "Открытие приложения Modrinth"
+		"defaultMessage": "Открытие приложения Levoria"
 	},
 	"hosting.content.failed-to-bulk-delete": {
 		"defaultMessage": "Не удалось удалить контент"
@@ -5790,7 +5790,7 @@
 		"message": "Сообщество"
 	},
 	"modal.open-in-app.opening-automatically": {
-		"defaultMessage": "Приложение Modrinth откроется автоматически..."
+		"defaultMessage": "Приложение Levoria откроется автоматически..."
 	},
 	"servers.setup.rate-limit.title": {
 		"defaultMessage": "Не могу переустановить сервер"
@@ -5850,7 +5850,7 @@
 		"message": "{count, plural, one {# сборка} few {# сборки} many {# сборок} other {# сборки}}"
 	},
 	"app.settings.footer.version": {
-		"message": "Revoria {version}"
+		"message": "Levoria {version}"
 	},
 	"app.settings.footer.base-version": {
 		"message": "На основе Modrinth App {version}"
@@ -6006,7 +6006,7 @@
 		"message": "Темы"
 	},
 	"settings.themes.color-theme.description": {
-		"message": "Выберите предпочтительную цветовую тему для Revoria."
+		"message": "Выберите предпочтительную цветовую тему для Levoria."
 	},
 	"settings.display.theme.sapphire": {
 		"message": "Сапфир"
@@ -6168,13 +6168,13 @@
 		"message": "Сервер Discord"
 	},
 	"app.update-toast.body.auto-download": {
-		"message": "Revoria v{version} загружается в фоне. Мы сообщим, когда обновление будет готово к установке."
+		"message": "Levoria v{version} загружается в фоне. Мы сообщим, когда обновление будет готово к установке."
 	},
 	"app.update-toast.title.downloading": {
 		"message": "Загрузка обновления"
 	},
 	"app.update-toast.body.downloading": {
-		"message": "Загружается Revoria v{version}. Лаунчером можно продолжать пользоваться."
+		"message": "Загружается Levoria v{version}. Лаунчером можно продолжать пользоваться."
 	},
 	"app.update-toast.progress": {
 		"message": "Загружено {percent}%"
@@ -6362,7 +6362,7 @@
 	"settings.theme-studio.copy-json": "Копировать JSON",
 	"settings.theme-studio.delete-theme": "Удалить",
 	"settings.theme-studio.active": "Активна",
-	"settings.theme-studio.import-failed": "Этот файл не является корректной темой Revoria.",
+	"settings.theme-studio.import-failed": "Этот файл не является корректной темой Levoria.",
 	"settings.theme-studio.saved": "Тема сохранена.",
 	"settings.theme-studio.copied": "JSON темы скопирован.",
 	"settings.theme-studio.canvas": "Фон",

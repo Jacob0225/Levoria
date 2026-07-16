@@ -151,7 +151,9 @@ impl DiscordGuard {
     /// Initialize discord IPC client, and attempt to connect to it
     /// If it fails, it will still return a DiscordGuard, but the client will be unconnected
     pub fn init() -> crate::Result<DiscordGuard> {
-        let dipc = DiscordIpcClient::new("1474801363199201441");
+        let client_id = std::env::var("LEVORIA_DISCORD_CLIENT_ID")
+            .unwrap_or_else(|_| "1526985013994979469".to_string());
+        let dipc = DiscordIpcClient::new(&client_id);
 
         Ok(DiscordGuard {
             client: Arc::new(RwLock::new(dipc)),
@@ -213,8 +215,7 @@ impl DiscordGuard {
         let launcher =
             utils::read_package_json().expect("Failed to read package.json");
 
-        let build_info = format!("Revoria • v{}", launcher.version);
-        let build_download = "https://github.com/imsawiq/Revoria/releases";
+        let build_info = format!("Levoria • v{}", launcher.version);
 
         let time = SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -227,7 +228,7 @@ impl DiscordGuard {
                     .large_image("revoria_logo")
                     .large_text(&build_info)
                     .small_image("revoria_logo")
-                    .small_text(build_download),
+                    .small_text("Levoria Launcher"),
             )
             .timestamps(Timestamps::new().start(time));
 

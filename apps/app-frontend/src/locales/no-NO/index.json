@@ -21,10 +21,10 @@
     "message": "Personvern"
   },
   "app.update-toast.body": {
-    "message": "Modrinth App v{version} er klar for installering! Last inn på nytt for å oppdatere nå, eller automatisk når du lukker Modrinth App."
+    "message": "Levoria App v{version} er klar for installering! Last inn på nytt for å oppdatere nå, eller automatisk når du lukker Levoria App."
   },
   "app.update-toast.body.metered": {
-    "message": "Modrinth App v{version} er tilgjengelig nå! Siden du er på en forbruksmålt tilkobling, lastet vi den ikke ned automatisk."
+    "message": "Levoria App v{version} er tilgjengelig nå! Siden du er på en forbruksmålt tilkobling, lastet vi den ikke ned automatisk."
   },
   "app.update-toast.download": {
     "message": "Nedlast ({size})"

@@ -65,7 +65,9 @@
 									{{ file.filename }}
 								</span>
 								({{ formatBytes(file.size) }})
-								<span v-if="file.primary" class="primary-label"> {{ formatMessage(messages.primary) }} </span>
+								<span v-if="file.primary" class="primary-label">
+									{{ formatMessage(messages.primary) }}
+								</span>
 							</span>
 						</span>
 						<Button

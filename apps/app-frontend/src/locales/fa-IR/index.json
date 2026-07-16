@@ -222,7 +222,7 @@
     "message": "{loader} برای ماینکرفت {version} در دسترس نیست. یک مود لودر دیگه رو انتخاب کن."
   },
   "instance.settings.tabs.installation.no-modpack-found": {
-    "message": "این اینستنس (نسخهٔ جدا) به یه مودپک لینک شده، ولی مودپک تو Modrinth پیدا نشد."
+    "message": "این اینستنس (نسخهٔ جدا) به یه مودپک لینک شده، ولی مودپک تو Levoria پیدا نشد."
   },
   "instance.settings.tabs.installation.platform": {
     "message": "پلتفورم"

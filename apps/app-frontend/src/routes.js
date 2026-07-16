@@ -1,5 +1,4 @@
-import { ServersManagePageIndex } from '@modrinth/ui'
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 
 import * as Pages from '@/pages'
 import * as Instance from '@/pages/instance'
@@ -10,7 +9,10 @@ import * as Project from '@/pages/project'
  * Configures application routing. Add page to pages/index and then add to route table here.
  */
 export default new createRouter({
-	history: createWebHistory(),
+	history:
+		typeof window !== 'undefined' && window.__REVORIA_ELECTRON__
+			? createWebHashHistory()
+			: createWebHistory(),
 	routes: [
 		{
 			path: '/',
@@ -31,7 +33,7 @@ export default new createRouter({
 		{
 			path: '/hosting/manage/',
 			name: 'Servers',
-			component: ServersManagePageIndex,
+			redirect: '/browse/server',
 			meta: {
 				breadcrumb: [{ name: 'Servers' }],
 			},
@@ -54,10 +56,10 @@ export default new createRouter({
 		},
 		{
 			path: '/settings/:tab?',
-			name: 'Настройки',
+			name: 'Settings',
 			component: Pages.Settings,
 			meta: {
-				breadcrumb: [{ name: 'Настройки' }],
+				breadcrumb: [{ name: 'Settings' }],
 			},
 		},
 		{

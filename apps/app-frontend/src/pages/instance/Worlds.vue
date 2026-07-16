@@ -107,7 +107,9 @@
 		<RadialHeader class="">
 			<div class="flex items-center gap-6 w-[32rem] mx-auto">
 				<img src="@/assets/sad-modrinth-bot.webp" alt="" aria-hidden="true" class="h-24" />
-				<span class="text-contrast font-bold text-xl"> {{ formatMessage(messages.emptyWorlds) }} </span>
+				<span class="text-contrast font-bold text-xl">
+					{{ formatMessage(messages.emptyWorlds) }}
+				</span>
 			</div>
 		</RadialHeader>
 		<div class="flex gap-2 mt-4 mx-auto">
@@ -310,6 +312,11 @@ async function editServer(server: ServerWorld) {
 async function removeServer(server: ServerWorld) {
 	await remove_server_from_profile(instance.value.path, server.index).catch(handleError)
 	worlds.value = worlds.value.filter((w) => w.type !== 'server' || w.index !== server.index)
+	for (const world of worlds.value) {
+		if (world.type === 'server' && world.index > server.index) {
+			world.index -= 1
+		}
+	}
 }
 
 async function editWorld(path: string, name: string, removeIcon: boolean) {
@@ -341,13 +348,18 @@ async function joinWorld(world: World) {
 	console.log(`Joining world ${getWorldIdentifier(world)}`)
 	startingInstance.value = true
 	worldPlaying.value = world
-	if (world.type === 'server') {
-		await start_join_server(instance.value.path, world.address).catch(handleJoinError)
-	} else if (world.type === 'singleplayer') {
-		await start_join_singleplayer_world(instance.value.path, world.path).catch(handleJoinError)
+	try {
+		if (world.type === 'server') {
+			await start_join_server(instance.value.path, world.address)
+		} else {
+			await start_join_singleplayer_world(instance.value.path, world.path)
+		}
+		play(world)
+	} catch (error) {
+		handleJoinError(error as Error)
+	} finally {
+		startingInstance.value = false
 	}
-	play(world)
-	startingInstance.value = false
 }
 
 watch(

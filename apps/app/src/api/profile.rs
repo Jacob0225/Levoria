@@ -357,7 +357,10 @@ pub async fn profile_kill(path: &str) -> Result<()> {
 }
 
 #[tauri::command]
-pub async fn profile_create_shortcut(path: &str, destination: PathBuf) -> Result<PathBuf> {
+pub async fn profile_create_shortcut(
+    path: &str,
+    destination: PathBuf,
+) -> Result<PathBuf> {
     let profile = profile::get(path).await?.ok_or_else(|| {
         theseus::ErrorKind::OtherError(format!(
             "Tried to create a shortcut for a nonexistent profile at path {path}!"
@@ -365,7 +368,8 @@ pub async fn profile_create_shortcut(path: &str, destination: PathBuf) -> Result
         .as_error()
     })?;
     let current_exe = std::env::current_exe()?;
-    let icon_path = prepare_shortcut_icon(path, profile.icon_path.as_deref()).await;
+    let icon_path =
+        prepare_shortcut_icon(path, profile.icon_path.as_deref()).await;
     let shortcut_path = theseus::util::shortcut::create_profile_shortcut(
         destination,
         &format!("Launch {}", profile.name),
@@ -378,12 +382,17 @@ pub async fn profile_create_shortcut(path: &str, destination: PathBuf) -> Result
 }
 
 #[cfg(target_os = "windows")]
-async fn prepare_shortcut_icon(profile_path: &str, icon_path: Option<&str>) -> Option<PathBuf> {
+async fn prepare_shortcut_icon(
+    profile_path: &str,
+    icon_path: Option<&str>,
+) -> Option<PathBuf> {
     let icon_path = PathBuf::from(icon_path?);
     let icon_path = match std::fs::canonicalize(&icon_path) {
         Ok(path) => path,
         Err(err) => {
-            tracing::warn!("Failed to resolve instance icon for shortcut: {err}");
+            tracing::warn!(
+                "Failed to resolve instance icon for shortcut: {err}"
+            );
             return None;
         }
     };
@@ -418,12 +427,20 @@ async fn prepare_shortcut_icon(profile_path: &str, icon_path: Option<&str>) -> O
     match image::open(&icon_path) {
         Ok(mut image) => {
             if image.width() > 256 || image.height() > 256 {
-                image = image.resize(256, 256, image::imageops::FilterType::Lanczos3);
+                image = image.resize(
+                    256,
+                    256,
+                    image::imageops::FilterType::Lanczos3,
+                );
             }
 
             let _ = tokio::fs::remove_file(&ico_path).await;
-            if let Err(err) = image.save_with_format(&ico_path, image::ImageFormat::Ico) {
-                tracing::warn!("Failed to create shortcut ico from instance icon: {err}");
+            if let Err(err) =
+                image.save_with_format(&ico_path, image::ImageFormat::Ico)
+            {
+                tracing::warn!(
+                    "Failed to create shortcut ico from instance icon: {err}"
+                );
                 let _ = tokio::fs::remove_file(&ico_path).await;
                 None
             } else if std::fs::metadata(&ico_path)
@@ -445,7 +462,10 @@ async fn prepare_shortcut_icon(profile_path: &str, icon_path: Option<&str>) -> O
 }
 
 #[cfg(not(target_os = "windows"))]
-async fn prepare_shortcut_icon(_profile_path: &str, icon_path: Option<&str>) -> Option<PathBuf> {
+async fn prepare_shortcut_icon(
+    _profile_path: &str,
+    icon_path: Option<&str>,
+) -> Option<PathBuf> {
     icon_path.map(PathBuf::from)
 }
 

@@ -54,6 +54,7 @@ export interface ContentManagerContext {
 	// Identity & labelling
 	getItemId: (item: ContentItem) => string
 	contentTypeLabel: Ref<string> | ComputedRef<string>
+	defaultContentFilter?: Ref<string | null> | ComputedRef<string | null>
 
 	// Core actions
 	toggleEnabled: (item: ContentItem) => Promise<void>

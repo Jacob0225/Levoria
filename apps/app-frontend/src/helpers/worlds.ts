@@ -216,19 +216,12 @@ export async function getServerLatency(
 	address: string,
 	protocolVersion: ProtocolVersion | null = null,
 ): Promise<number | undefined> {
-	const pings: number[] = []
-	for (let i = 0; i < 3; i++) {
-		try {
-			const status = await get_server_status(address, protocolVersion)
-			if (status.ping != null) {
-				pings.push(status.ping)
-			}
-		} catch {
-			// Ignore individual ping failures
-		}
+	try {
+		const status = await get_server_status(address, protocolVersion)
+		return status.ping == null ? undefined : Math.round(status.ping)
+	} catch {
+		return undefined
 	}
-	if (pings.length === 0) return undefined
-	return Math.round(pings.reduce((sum, p) => sum + p, 0) / pings.length)
 }
 
 export async function refreshServerData(
@@ -257,7 +250,7 @@ export async function refreshServerData(
 		.catch((err) => {
 			console.error(`Refreshing addr ${address}`, protocolVersion, err)
 			if (!protocolVersion?.legacy) {
-				refreshServerData(serverData, { version: 74, legacy: true }, address)
+				return refreshServerData(serverData, { version: 74, legacy: true }, address)
 			}
 		})
 }

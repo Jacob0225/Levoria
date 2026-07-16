@@ -28,7 +28,31 @@ impl DirectoryInfo {
             if std::env::current_dir().ok()?.join("portable.txt").exists() {
                 Some(std::path::Path::new("UserData").to_path_buf())
             } else {
-                Some(dirs::data_dir()?.join("Revoria"))
+                let data_dir = dirs::data_dir()?;
+                let levoria_dir = data_dir.join("Levoria");
+
+                // Preserve existing installations while adopting the final brand
+                // directory. A rename is atomic on the same filesystem.
+                if !levoria_dir.exists() {
+                    for legacy_name in ["Revoria", "revoria"] {
+                        let legacy_dir = data_dir.join(legacy_name);
+                        if legacy_dir.exists() {
+                            if let Err(error) =
+                                std::fs::rename(&legacy_dir, &levoria_dir)
+                            {
+                                tracing::warn!(
+                                    "Could not migrate {} to {}: {}",
+                                    legacy_dir.display(),
+                                    levoria_dir.display(),
+                                    error
+                                );
+                            }
+                            break;
+                        }
+                    }
+                }
+
+                Some(levoria_dir)
             }
         })
     }
@@ -191,6 +215,24 @@ impl DirectoryInfo {
                 "Could not find valid config dir".to_string(),
             ),
         )?;
+
+        // The database may still contain the former default path after the
+        // directory itself has been migrated above.
+        if let Some(data_dir) = dirs::data_dir() {
+            let new_dir = data_dir.join("Levoria");
+            for path in
+                [&mut settings.custom_dir, &mut settings.prev_custom_dir]
+            {
+                let is_legacy = path.as_ref().is_some_and(|value| {
+                    let value = PathBuf::from(value);
+                    value == data_dir.join("Revoria")
+                        || value == data_dir.join("revoria")
+                });
+                if is_legacy {
+                    *path = Some(new_dir.to_string_lossy().into_owned());
+                }
+            }
+        }
 
         if let Some(ref prev_custom_dir) = settings.prev_custom_dir {
             let prev_dir = PathBuf::from(prev_custom_dir);

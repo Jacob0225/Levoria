@@ -222,7 +222,7 @@
     "message": "{loader} iz no can haz fur Minecwaft {version}. Try anudda mody-loady thingy."
   },
   "instance.settings.tabs.installation.no-modpack-found": {
-    "message": "Dis instansh iz linked to a modpackz, but da modpackz iz no can haz on Modrinth."
+    "message": "Dis instansh iz linked to a modpackz, but da modpackz iz no can haz on Levoria."
   },
   "instance.settings.tabs.installation.platform": {
     "message": "Platfurrm"

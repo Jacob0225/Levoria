@@ -237,7 +237,7 @@
     "message": "{loader}(은)는 Minecraft {version}에서 사용할 수 없습니다. 다른 모드 로더를 사용하세요."
   },
   "instance.settings.tabs.installation.no-modpack-found": {
-    "message": "이 인스턴스가 모드팩에 연결되어 있지만, 모드팩을 Modrinth에서 찾을 수 없습니다."
+    "message": "이 인스턴스가 모드팩에 연결되어 있지만, 모드팩을 Levoria에서 찾을 수 없습니다."
   },
   "instance.settings.tabs.installation.platform": {
     "message": "플랫폼"

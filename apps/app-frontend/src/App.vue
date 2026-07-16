@@ -409,17 +409,15 @@ const messages = defineMessages({
 	},
 	surveyTitle: {
 		id: 'app.survey.title',
-		defaultMessage: 'Hey there Modrinth user!',
+		defaultMessage: 'Hey there Levoria user!',
 	},
 	surveyBody: {
 		id: 'app.survey.body',
-		defaultMessage:
-			'Would you mind answering a few questions about your experience with Modrinth App?',
+		defaultMessage: 'Would you mind answering a few questions about your experience with Levoria?',
 	},
 	surveyBodySecondary: {
 		id: 'app.survey.body.secondary',
-		defaultMessage:
-			'This feedback will go directly to the Modrinth team and help guide future updates!',
+		defaultMessage: 'This feedback will help guide future Levoria updates!',
 	},
 	surveyTake: {
 		id: 'app.survey.take',
@@ -475,9 +473,9 @@ async function setupApp() {
 		auto_download_updates,
 	} = settingsObj
 
-	if (default_page === 'library') {
-		await router.push('/library')
-	}
+	// Electron starts from a file URL. Explicitly choose a valid landing route
+	// after state initialization instead of leaving the router on index.html.
+	await router.replace(default_page === 'library' ? '/library' : '/')
 
 	os.value = await getOS()
 	const dev = await isDev()
@@ -1026,7 +1024,10 @@ async function processPendingSurveys() {
 		:class="{ 'disable-advanced-rendering': !themeStore.advancedRendering }"
 	>
 		<div data-tauri-drag-region class="app-top-drag-strip"></div>
-		<div class="app-effects-layer">
+		<div
+			v-if="themeStore.advancedRendering && themeStore.backgroundEffect !== 'off'"
+			class="app-effects-layer"
+		>
 			<BackgroundEffects />
 		</div>
 		<UpdateToast
@@ -1067,7 +1068,7 @@ async function processPendingSurveys() {
 			<NavButton
 				v-if="themeStore.featureFlags.servers_in_app"
 				v-tooltip.right="formatMessage(messages.navServers)"
-				to="/hosting/manage"
+				to="/browse/server"
 			>
 				<ServerIcon />
 			</NavButton>

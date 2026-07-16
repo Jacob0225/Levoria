@@ -132,6 +132,7 @@ zbus = { workspace = true }
 [features]
 cli = ["dep:indicatif"]
 tauri = ["dep:tauri"]
+sidecar = []
 
 [lints]
 workspace = true

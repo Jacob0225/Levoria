@@ -37,19 +37,23 @@ pub async fn finish_login(
 }
 
 #[tracing::instrument]
-pub async fn offline_auth(name: &str) -> crate::Result<Credentials> {
-    let state = State::get().await?;
-    crate::state::offline_auth(name, &state.pool).await
+pub async fn offline_auth(_name: &str) -> crate::Result<Credentials> {
+    Err(crate::ErrorKind::OtherError(
+        "Levoria requires a Microsoft account.".to_string(),
+    )
+    .as_error())
 }
 
 #[tracing::instrument]
 pub async fn elyby_auth(
-    uuid: uuid::Uuid,
-    login: &str,
-    access_token: &str,
+    _uuid: uuid::Uuid,
+    _login: &str,
+    _access_token: &str,
 ) -> crate::Result<Credentials> {
-    let state = State::get().await?;
-    crate::state::elyby_auth(uuid, login, access_token, &state.pool).await
+    Err(crate::ErrorKind::OtherError(
+        "Levoria requires a Microsoft account.".to_string(),
+    )
+    .as_error())
 }
 
 #[tracing::instrument]
@@ -69,6 +73,13 @@ pub async fn set_default_user(user: uuid::Uuid) -> crate::Result<()> {
         ))
         .as_error()
     })?;
+
+    if !user.account_type.eq_ignore_ascii_case("microsoft") {
+        return Err(crate::ErrorKind::OtherError(
+            "Levoria requires a Microsoft account.".to_string(),
+        )
+        .as_error());
+    }
 
     user.active = true;
     user.upsert(&state.pool).await?;

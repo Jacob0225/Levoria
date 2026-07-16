@@ -1,4 +1,4 @@
-import type { Ref } from 'vue'
+import type { ComputedRef, Ref } from 'vue'
 import { computed, ref, watch } from 'vue'
 
 import type { ContentItem } from '../types'
@@ -27,6 +27,7 @@ export interface ContentFilterConfig {
 	updateFilterLabel?: string
 	clientOnlyFilterLabel?: string
 	disabledFilterLabel?: string
+	defaultTypeFilter?: Ref<string | null> | ComputedRef<string | null>
 }
 
 export function useContentFilters(items: Ref<ContentItem[]>, config?: ContentFilterConfig) {
@@ -69,19 +70,31 @@ export function useContentFilters(items: Ref<ContentItem[]>, config?: ContentFil
 		return options
 	})
 
-	watch(filterOptions, () => {
-		selectedFilters.value = selectedFilters.value.filter((f) =>
-			filterOptions.value.some((opt) => opt.id === f),
-		)
-	})
+	watch(
+		[filterOptions, () => config?.defaultTypeFilter?.value],
+		() => {
+			if (filterOptions.value.length === 0) {
+				selectedFilters.value = []
+				return
+			}
 
-	function toggleFilter(filterId: string) {
-		const index = selectedFilters.value.indexOf(filterId)
-		if (index === -1) {
-			selectedFilters.value.push(filterId)
-		} else {
-			selectedFilters.value.splice(index, 1)
-		}
+			const optionIds = new Set(filterOptions.value.map((option) => option.id))
+			const current = selectedFilters.value[0]
+			if (current && optionIds.has(current)) return
+
+			const typeIds = new Set(items.value.map((item) => item.project_type))
+			const preferred = config?.defaultTypeFilter?.value
+			const initial =
+				(preferred && optionIds.has(preferred) ? preferred : undefined) ??
+				filterOptions.value.find((option) => typeIds.has(option.id))?.id ??
+				filterOptions.value[0].id
+			selectedFilters.value = [initial]
+		},
+		{ immediate: true },
+	)
+
+	function selectFilter(filterId: string) {
+		selectedFilters.value = [filterId]
 	}
 
 	function applyFilters(source: ContentItem[]): ContentItem[] {
@@ -97,5 +110,5 @@ export function useContentFilters(items: Ref<ContentItem[]>, config?: ContentFil
 		})
 	}
 
-	return { selectedFilters, filterOptions, toggleFilter, applyFilters }
+	return { selectedFilters, filterOptions, selectFilter, applyFilters }
 }

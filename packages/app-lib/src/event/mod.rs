@@ -8,6 +8,8 @@ use std::{path::PathBuf, sync::Arc};
 #[cfg(feature = "tauri")]
 use tauri::Emitter;
 use tokio::sync::OnceCell;
+#[cfg(feature = "sidecar")]
+use tokio::sync::broadcast;
 use uuid::Uuid;
 
 pub mod emit;
@@ -19,6 +21,9 @@ pub struct EventState {
     /// Tauri app
     #[cfg(feature = "tauri")]
     pub app: tauri::AppHandle,
+    /// Sidecar event broadcast sender — relays events to stdout as JSON lines.
+    #[cfg(feature = "sidecar")]
+    pub sender: broadcast::Sender<(String, serde_json::Value)>,
     pub loading_bars: DashMap<Uuid, LoadingBar>,
 }
 
@@ -41,6 +46,8 @@ impl EventState {
         EVENT_STATE
             .get_or_try_init(|| async {
                 Ok(Arc::new(Self {
+                    #[cfg(feature = "sidecar")]
+                    sender: broadcast::channel(256).0,
                     loading_bars: DashMap::new(),
                 }))
             })
@@ -97,7 +104,11 @@ impl Drop for LoadingBarId {
         let loader_uuid = *self.0;
         tokio::spawn(async move {
             if let Ok(event_state) = EventState::get() {
-                #[cfg(any(feature = "tauri", feature = "cli"))]
+                #[cfg(any(
+                    feature = "tauri",
+                    feature = "cli",
+                    feature = "sidecar"
+                ))]
                 if let Some((_, bar)) =
                     event_state.loading_bars.remove(&loader_uuid)
                 {
@@ -122,6 +133,20 @@ impl Drop for LoadingBarId {
                         );
                     }
 
+                    #[cfg(feature = "sidecar")]
+                    {
+                        let payload = LoadingPayload {
+                            fraction: None,
+                            message: "Completed".to_string(),
+                            event: bar.bar_type.clone(),
+                            loader_uuid: bar.loading_bar_uuid,
+                        };
+                        let _ = event_state.sender.send((
+                            "loading".into(),
+                            serde_json::to_value(payload).unwrap_or_default(),
+                        ));
+                    }
+
                     // Emit event to indicatif progress bar arc
                     #[cfg(feature = "cli")]
                     {
@@ -130,7 +155,11 @@ impl Drop for LoadingBarId {
                     }
                 }
 
-                #[cfg(not(any(feature = "tauri", feature = "cli")))]
+                #[cfg(not(any(
+                    feature = "tauri",
+                    feature = "cli",
+                    feature = "sidecar"
+                )))]
                 event_state.loading_bars.remove(&loader_uuid);
             }
         });
@@ -191,7 +220,7 @@ pub enum LoadingBarType {
 }
 
 #[derive(Serialize, Clone)]
-#[cfg(feature = "tauri")]
+#[cfg(any(feature = "tauri", feature = "sidecar"))]
 pub struct LoadingPayload {
     pub event: LoadingBarType,
     pub loader_uuid: Uuid,
@@ -200,7 +229,7 @@ pub struct LoadingPayload {
 }
 
 #[derive(Serialize, Clone)]
-#[cfg(feature = "tauri")]
+#[cfg(any(feature = "tauri", feature = "sidecar"))]
 pub struct WarningPayload {
     pub message: String,
 }
@@ -227,7 +256,7 @@ pub enum CommandPayload {
 }
 
 #[derive(Serialize, Clone)]
-#[cfg(feature = "tauri")]
+#[cfg(any(feature = "tauri", feature = "sidecar"))]
 pub struct ProcessPayload {
     pub profile_path_id: String,
     pub uuid: Uuid,
@@ -243,7 +272,7 @@ pub enum ProcessPayloadType {
 }
 
 #[derive(Serialize, Clone)]
-#[cfg(feature = "tauri")]
+#[cfg(any(feature = "tauri", feature = "sidecar"))]
 pub struct ProfilePayload {
     pub profile_path_id: String,
     #[serde(flatten)]
@@ -289,4 +318,10 @@ pub enum EventError {
     #[cfg(feature = "tauri")]
     #[error("Tauri error: {0}")]
     TauriError(#[from] tauri::Error),
+
+    #[cfg(feature = "sidecar")]
+    #[error("Failed to send event on broadcast channel")]
+    BroadcastSendError(
+        #[from] broadcast::error::SendError<(String, serde_json::Value)>,
+    ),
 }

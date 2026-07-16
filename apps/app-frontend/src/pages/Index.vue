@@ -48,7 +48,7 @@ const messages = defineMessages({
 	},
 	welcomeNew: {
 		id: 'app.home.welcome.new',
-		defaultMessage: 'Welcome to Revoria',
+		defaultMessage: 'Welcome to Levoria',
 	},
 	instancesCount: {
 		id: 'app.home.instances.count',
@@ -78,7 +78,24 @@ const instances = ref<GameInstance[]>([])
 
 const featuredModpacks = ref<SearchResult[]>([])
 const featuredMods = ref<SearchResult[]>([])
+const featuredModpackPool = ref<SearchResult[]>([])
+const featuredModPool = ref<SearchResult[]>([])
 const installedModpacksFilter = ref('')
+
+function randomProjects(pool: SearchResult[], count = 10) {
+	const shuffled = [...pool]
+	for (let index = shuffled.length - 1; index > 0; index--) {
+		const swapIndex = Math.floor(Math.random() * (index + 1))
+		;[shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]]
+	}
+	return shuffled.slice(0, count)
+}
+
+function rotateFeaturedProjects() {
+	if (document.visibilityState !== 'visible') return
+	featuredModpacks.value = randomProjects(featuredModpackPool.value)
+	featuredMods.value = randomProjects(featuredModPool.value)
+}
 
 const recentInstances = computed(() =>
 	instances.value
@@ -115,23 +132,29 @@ async function fetchInstances() {
 
 async function fetchFeaturedModpacks() {
 	const response = await get_search_results(
-		`?facets=[["project_type:modpack"]]&limit=10&index=follows&filters=${installedModpacksFilter.value}`,
+		`?facets=[["project_type:modpack"]]&limit=100&index=updated&filters=${installedModpacksFilter.value}`,
 	)
 
 	if (response) {
-		featuredModpacks.value = response.result.hits
+		featuredModpackPool.value = response.result.hits
+		featuredModpacks.value = randomProjects(featuredModpackPool.value)
 	} else {
+		featuredModpackPool.value = []
 		featuredModpacks.value = []
 	}
 }
 
 async function fetchFeaturedMods() {
-	const response = await get_search_results('?facets=[["project_type:mod"]]&limit=10&index=follows')
+	const response = await get_search_results(
+		'?facets=[["project_type:mod"]]&limit=100&index=updated',
+	)
 
 	if (response) {
-		featuredMods.value = response.result.hits
+		featuredModPool.value = response.result.hits
+		featuredMods.value = randomProjects(featuredModPool.value)
 	} else {
-		featuredModpacks.value = []
+		featuredModPool.value = []
+		featuredMods.value = []
 	}
 }
 
@@ -140,10 +163,12 @@ async function refreshFeaturedProjects() {
 }
 
 let unlistenProfile: (() => void) | null = null
+let featuredRotationInterval: number | null = null
 
 onMounted(async () => {
 	await fetchInstances()
 	await refreshFeaturedProjects()
+	featuredRotationInterval = window.setInterval(rotateFeaturedProjects, 30_000)
 
 	unlistenProfile = await profile_listener(
 		async (e: { event: string; profile_path_id: string }) => {
@@ -158,6 +183,9 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
 	unlistenProfile?.()
+	if (featuredRotationInterval !== null) {
+		window.clearInterval(featuredRotationInterval)
+	}
 })
 </script>
 

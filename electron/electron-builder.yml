@@ -1,0 +1,112 @@
+# electron-builder configuration for Levoria
+# https://www.electron.build/configuration/configuration
+
+appId: app.levoria.launcher
+productName: Levoria
+executableName: levoria
+copyright: Copyright © 2026 Levoria
+
+directories:
+  output: out
+  buildResources: build
+
+files:
+  - dist/**/*
+  - src/**/*
+  - build/icon.png
+  - package.json
+  - node_modules/**/*
+
+extraMetadata:
+  main: src/main.cjs
+
+# Sidecar binary — included as an unpacked extra resource
+extraResources:
+  - from: ../target/release
+    to: .
+    filter:
+      - revoria-sidecar
+      - revoria-sidecar.exe
+
+asar: true
+asarUnpack:
+  - '**/*.node'
+
+# File associations
+fileAssociations:
+  - ext: mrpack
+    name: Modrinth Modpack
+    description: Modrinth modpack file
+    mimeType: application/zip
+    role: Editor
+
+# Protocol associations
+protocols:
+  - name: Modrinth Protocol
+    schemes:
+      - modrinth
+
+# Platform-specific targets
+mac:
+  category: public.app-category.games
+  entitlements: ../apps/app/App.entitlements
+  entitlementsInherit: ../apps/app/App.entitlements
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  target:
+    - dmg
+    - zip
+  icon: build/icon.png
+
+dmg:
+  artifactName: levoria-${version}-mac.${ext}
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  artifactName: levoria-${version}-windows-setup.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+
+linux:
+  syncDesktopName: true
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: build/icons
+  category: Game
+
+appImage:
+  artifactName: levoria-${version}-linux.${ext}
+
+deb:
+  artifactName: levoria-${version}-linux-amd64.${ext}
+  depends:
+    - libgtk-3-0
+
+# Auto-updater feed (publish to GitHub releases)
+publish:
+  provider: github
+  owner: imsawiq
+  repo: Revoria

@@ -26,7 +26,7 @@ export const appSettingsTabs = [
 		id: 'appearance',
 		name: defineMessage({
 			id: 'app.settings.tabs.appearance',
-			defaultMessage: 'Внешний вид',
+			defaultMessage: 'Appearance',
 		}),
 		icon: PaintbrushIcon,
 		content: AppearanceSettings,
@@ -35,7 +35,7 @@ export const appSettingsTabs = [
 		id: 'themes',
 		name: defineMessage({
 			id: 'app.settings.tabs.themes',
-			defaultMessage: 'Темы',
+			defaultMessage: 'Themes',
 		}),
 		icon: PaletteIcon,
 		content: ThemesSettings,
@@ -44,7 +44,7 @@ export const appSettingsTabs = [
 		id: 'language',
 		name: defineMessage({
 			id: 'app.settings.tabs.language',
-			defaultMessage: 'Язык',
+			defaultMessage: 'Language',
 		}),
 		icon: LanguagesIcon,
 		content: LanguageSettings,
@@ -53,7 +53,7 @@ export const appSettingsTabs = [
 		id: 'privacy',
 		name: defineMessage({
 			id: 'app.settings.tabs.privacy',
-			defaultMessage: 'Конфиденциальность',
+			defaultMessage: 'Privacy',
 		}),
 		icon: ShieldIcon,
 		content: PrivacySettings,
@@ -62,7 +62,7 @@ export const appSettingsTabs = [
 		id: 'java-installations',
 		name: defineMessage({
 			id: 'app.settings.tabs.java-installations',
-			defaultMessage: 'Установки Java',
+			defaultMessage: 'Java installations',
 		}),
 		icon: CoffeeIcon,
 		content: JavaSettings,
@@ -71,7 +71,7 @@ export const appSettingsTabs = [
 		id: 'default-instance-options',
 		name: defineMessage({
 			id: 'app.settings.tabs.default-instance-options',
-			defaultMessage: 'Предустановки',
+			defaultMessage: 'Default instance options',
 		}),
 		icon: GameIcon,
 		content: DefaultInstanceSettings,
@@ -80,7 +80,7 @@ export const appSettingsTabs = [
 		id: 'resource-management',
 		name: defineMessage({
 			id: 'app.settings.tabs.resource-management',
-			defaultMessage: 'Управление данными',
+			defaultMessage: 'Resource management',
 		}),
 		icon: GaugeIcon,
 		content: ResourceManagementSettings,
@@ -89,7 +89,7 @@ export const appSettingsTabs = [
 		id: 'proxy',
 		name: defineMessage({
 			id: 'app.settings.tabs.proxy',
-			defaultMessage: 'Прокси',
+			defaultMessage: 'Proxy',
 		}),
 		icon: GlobeIcon,
 		content: ProxySettings,
@@ -98,7 +98,7 @@ export const appSettingsTabs = [
 		id: 'feature-flags',
 		name: defineMessage({
 			id: 'app.settings.tabs.feature-flags',
-			defaultMessage: 'Флаги функций',
+			defaultMessage: 'Feature flags',
 		}),
 		icon: ReportIcon,
 		content: FeatureFlagSettings,

@@ -162,7 +162,7 @@
     "message": "{loader} không khả dụng cho Minecraft {version}. Hãy thử mod loader khác."
   },
   "instance.settings.tabs.installation.no-modpack-found": {
-    "message": "Phiên bản này đã được liên kết với modpack, nhưng không thể tìm thấy modpack trên Modrinth."
+    "message": "Phiên bản này đã được liên kết với modpack, nhưng không thể tìm thấy modpack trên Levoria."
   },
   "instance.settings.tabs.installation.platform": {
     "message": "Nền tảng"

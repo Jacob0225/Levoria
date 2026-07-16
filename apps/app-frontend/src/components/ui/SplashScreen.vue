@@ -16,7 +16,12 @@
 			</button>
 		</div>
 		<div class="app-logo-wrapper" data-tauri-drag-region>
+			<div class="levoria-brand" data-tauri-drag-region>
+				<img :src="levoriaIcon" alt="Levoria" class="levoria-brand__icon" />
+				<span class="levoria-brand__name">Levoria</span>
+			</div>
 			<svg
+				v-if="false"
 				class="app-logo"
 				viewBox="0 0 1215 175"
 				xml:space="preserve"
@@ -90,6 +95,7 @@ import { MaximizeIcon, MinimizeIcon, XIcon } from '@modrinth/assets'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { ref, watch } from 'vue'
 
+import levoriaIcon from '@/assets/branding/levoria-icon.png'
 import ProgressBar from '@/components/ui/ProgressBar.vue'
 import { loading_listener } from '@/helpers/events.js'
 import { getOS } from '@/helpers/utils.js'
@@ -189,6 +195,29 @@ const handleClose = async () => {
 	height: 2.5rem;
 	width: fit-content;
 	animation: logo-breathe 2.5s ease-in-out infinite;
+}
+
+.levoria-brand {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	animation: logo-breathe 2.5s ease-in-out infinite;
+}
+
+.levoria-brand__icon {
+	width: 5rem;
+	height: 5rem;
+	border-radius: 1.25rem;
+	object-fit: cover;
+	box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.3);
+}
+
+.levoria-brand__name {
+	font-size: 2.75rem !important;
+	font-weight: 800 !important;
+	line-height: 1;
+	letter-spacing: -0.04em !important;
+	color: var(--color-contrast) !important;
 }
 
 @keyframes logo-breathe {

@@ -9,7 +9,6 @@ import {
 	DownloadIcon,
 	DropdownIcon,
 	FileIcon,
-	FilterIcon,
 	FolderOpenIcon,
 	LinkIcon,
 	RefreshCwIcon,
@@ -256,7 +255,7 @@ const { searchQuery, search } = useContentSearch(sortedItems, [
 	'file_name',
 ])
 
-const { selectedFilters, filterOptions, toggleFilter, applyFilters } = useContentFilters(
+const { selectedFilters, filterOptions, selectFilter, applyFilters } = useContentFilters(
 	ctx.items,
 	{
 		showTypeFilters: true,
@@ -267,6 +266,7 @@ const { selectedFilters, filterOptions, toggleFilter, applyFilters } = useConten
 		updateFilterLabel: formatMessage(messages.filterUpdates),
 		clientOnlyFilterLabel: formatMessage(messages.filterClientOnly),
 		disabledFilterLabel: formatMessage(messages.filterDisabled),
+		defaultTypeFilter: ctx.defaultContentFilter,
 	},
 )
 
@@ -648,31 +648,19 @@ const confirmUnlinkModal = ref<InstanceType<typeof ConfirmUnlinkModal>>()
 					</div>
 
 					<div class="@container flex flex-wrap items-center justify-between gap-2">
-						<div class="flex flex-wrap items-center gap-1.5">
-							<FilterIcon class="size-5 text-secondary" />
-							<button
-								class="cursor-pointer rounded-full border border-solid px-3 py-1.5 text-base font-semibold leading-5 transition-all duration-100 active:scale-[0.97]"
-								:class="
-									selectedFilters.length === 0
-										? 'content-filter-button is-active'
-										: 'content-filter-button'
-								"
-								:aria-pressed="selectedFilters.length === 0"
-								@click="selectedFilters = []"
-							>
-								{{ formatMessage(commonMessages.allProjectType) }}
-							</button>
+						<div class="flex flex-wrap items-center gap-1.5" role="tablist">
 							<button
 								v-for="option in filterOptions"
 								:key="option.id"
+								role="tab"
 								class="cursor-pointer rounded-full border border-solid px-3 py-1.5 text-base font-semibold leading-5 transition-all duration-100 active:scale-[0.97]"
 								:class="
 									selectedFilters.includes(option.id)
 										? 'content-filter-button is-active'
 										: 'content-filter-button'
 								"
-								:aria-pressed="selectedFilters.includes(option.id)"
-								@click="toggleFilter(option.id)"
+								:aria-selected="selectedFilters.includes(option.id)"
+								@click="selectFilter(option.id)"
 							>
 								{{ option.label }}
 							</button>

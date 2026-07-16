@@ -222,7 +222,7 @@
     "message": "{loader} ei ole saatavilla Minecraft versiolle {version}. Kokeile toista modi lataajaa."
   },
   "instance.settings.tabs.installation.no-modpack-found": {
-    "message": "Tämä instanssi on linkitetty modipakettiin, mutta modipakettia ei löydetty Modrinthista."
+    "message": "Tämä instanssi on linkitetty modipakettiin, mutta modipakettia ei löydetty Levoriaista."
   },
   "instance.settings.tabs.installation.platform": {
     "message": "Alusta"

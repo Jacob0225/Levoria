@@ -3,14 +3,16 @@ use crate::event::{
     CommandPayload, EventError, LoadingBar, LoadingBarType, ProcessPayloadType,
     ProfilePayloadType,
 };
-#[cfg(feature = "tauri")]
+#[cfg(any(feature = "tauri", feature = "sidecar"))]
 use crate::event::{
     LoadingPayload, ProcessPayload, ProfilePayload, WarningPayload,
 };
 use futures::prelude::*;
 use std::sync::Arc;
 #[cfg(feature = "tauri")]
-use tauri::{Emitter, Manager};
+use tauri::Emitter;
+#[cfg(feature = "tauri")]
+use tauri::Manager;
 use uuid::Uuid;
 
 #[cfg(feature = "cli")]
@@ -162,6 +164,20 @@ pub fn cancel_loading_bar(loader_uuid: Uuid) -> crate::Result<()> {
         )
         .map_err(EventError::from)?;
 
+    #[cfg(feature = "sidecar")]
+    {
+        let _ = event_state.sender.send((
+            "loading".into(),
+            serde_json::to_value(LoadingPayload {
+                fraction: Some(loading_bar.current / loading_bar.total),
+                message: "Canceling download".to_string(),
+                event: loading_bar.bar_type.clone(),
+                loader_uuid,
+            })
+            .unwrap_or_default(),
+        ));
+    }
+
     Ok(())
 }
 
@@ -248,7 +264,30 @@ pub fn emit_loading(
             )
             .map_err(EventError::from)?;
 
-        #[cfg(not(any(feature = "cli", feature = "tauri")))]
+        //Emit event to sidecar broadcast channel
+        #[cfg(feature = "sidecar")]
+        {
+            let payload = LoadingPayload {
+                fraction: if display_frac >= 1.0 {
+                    None
+                } else {
+                    Some(display_frac)
+                },
+                message: message.unwrap_or(&loading_bar.message).to_string(),
+                event: loading_bar.bar_type.clone(),
+                loader_uuid: loading_bar.loading_bar_uuid,
+            };
+            let _ = event_state.sender.send((
+                "loading".into(),
+                serde_json::to_value(payload).unwrap_or_default(),
+            ));
+        }
+
+        #[cfg(not(any(
+            feature = "cli",
+            feature = "tauri",
+            feature = "sidecar"
+        )))]
         let _ = message;
 
         loading_bar.last_sent = display_frac;
@@ -272,6 +311,17 @@ pub async fn emit_warning(message: &str) -> crate::Result<()> {
             )
             .map_err(EventError::from)?;
     }
+    #[cfg(feature = "sidecar")]
+    {
+        let event_state = crate::EventState::get()?;
+        let payload = WarningPayload {
+            message: message.to_string(),
+        };
+        let _ = event_state.sender.send((
+            "warning".into(),
+            serde_json::to_value(payload).unwrap_or_default(),
+        ));
+    }
     tracing::warn!("{}", message);
     Ok(())
 }
@@ -292,6 +342,12 @@ pub async fn emit_command(command: CommandPayload) -> crate::Result<()> {
         if let Some(window) = event_state.app.get_window("main") {
             let _ = window.set_focus();
         }
+    }
+    #[cfg(feature = "sidecar")]
+    {
+        let event_state = crate::EventState::get()?;
+        let payload = serde_json::to_value(&command).unwrap_or_default();
+        let _ = event_state.sender.send(("command".into(), payload));
     }
     Ok(())
 }
@@ -320,6 +376,20 @@ pub async fn emit_process(
             )
             .map_err(EventError::from)?;
     }
+    #[cfg(feature = "sidecar")]
+    {
+        let event_state = crate::EventState::get()?;
+        let payload = ProcessPayload {
+            profile_path_id: profile_path.to_string(),
+            uuid,
+            event,
+            message: message.to_string(),
+        };
+        let _ = event_state.sender.send((
+            "process".into(),
+            serde_json::to_value(payload).unwrap_or_default(),
+        ));
+    }
     Ok(())
 }
 
@@ -343,6 +413,18 @@ pub async fn emit_profile(
             )
             .map_err(EventError::from)?;
     }
+    #[cfg(feature = "sidecar")]
+    {
+        let event_state = crate::EventState::get()?;
+        let payload = ProfilePayload {
+            profile_path_id: profile_path_id.to_string(),
+            event,
+        };
+        let _ = event_state.sender.send((
+            "profile".into(),
+            serde_json::to_value(payload).unwrap_or_default(),
+        ));
+    }
     Ok(())
 }
 
@@ -355,6 +437,13 @@ pub async fn emit_friend(payload: FriendPayload) -> crate::Result<()> {
             .app
             .emit("friend", payload)
             .map_err(EventError::from)?;
+    }
+
+    #[cfg(feature = "sidecar")]
+    {
+        let event_state = crate::EventState::get()?;
+        let value = serde_json::to_value(&payload).unwrap_or_default();
+        let _ = event_state.sender.send(("friend".into(), value));
     }
 
     Ok(())

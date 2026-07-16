@@ -42,14 +42,14 @@ const messages = defineMessages({
 	titleNoLoader: { id: 'error-modal.title.no-loader', defaultMessage: 'No loader selected' },
 	titleStateInit: {
 		id: 'error-modal.title.state-init',
-		defaultMessage: 'Error initializing Revoria',
+		defaultMessage: 'Error initializing Levoria',
 	},
 	noErrorMessage: { id: 'error-modal.no-error-message', defaultMessage: 'No error message.' },
 	networkIssues: { id: 'error-modal.network-issues', defaultMessage: 'Network issues' },
 	minecraftAuthNetworkTextStart: {
 		id: 'error-modal.minecraft-auth.network-text-start',
 		defaultMessage:
-			"It looks like there were issues with Revoria connecting to Microsoft's servers. This is often the result of a poor connection, so we recommend trying again to see if it works. If issues continue to persist, follow the steps in",
+			"It looks like there were issues with Levoria connecting to Microsoft's servers. This is often the result of a poor connection, so we recommend trying again to see if it works. If issues continue to persist, follow the steps in",
 	},
 	ourSupportArticle: {
 		id: 'error-modal.our-support-article',
@@ -62,7 +62,7 @@ const messages = defineMessages({
 	minecraftAuthHostsTextStart: {
 		id: 'error-modal.minecraft-auth.hosts-text-start',
 		defaultMessage:
-			'The Revoria launcher tried to connect to Microsoft / Xbox / Minecraft services, but the remote server rejected the connection. This may indicate that these services are blocked by the hosts file. Please visit',
+			'The Levoria launcher tried to connect to Microsoft / Xbox / Minecraft services, but the remote server rejected the connection. This may indicate that these services are blocked by the hosts file. Please visit',
 	},
 	minecraftAuthHostsTextEnd: {
 		id: 'error-modal.minecraft-auth.hosts-text-end',
@@ -108,7 +108,7 @@ const messages = defineMessages({
 	directoryReadOnlyText: {
 		id: 'error-modal.directory-read-only-text',
 		defaultMessage:
-			'It looks like Revoria is unable to write to the directory you selected. Please adjust the permissions of the directory and try again or cancel the directory change.',
+			'It looks like Levoria is unable to write to the directory you selected. Please adjust the permissions of the directory and try again or cancel the directory change.',
 	},
 	notEnoughSpace: { id: 'error-modal.not-enough-space', defaultMessage: 'Not enough space' },
 	notEnoughSpaceText: {
@@ -119,7 +119,7 @@ const messages = defineMessages({
 	directoryMoveGenericText: {
 		id: 'error-modal.directory-move-generic-text',
 		defaultMessage:
-			'Revoria is unable to migrate to the new directory you selected. Please contact support for help or cancel the directory change.',
+			'Levoria is unable to migrate to the new directory you selected. Please contact support for help or cancel the directory change.',
 	},
 	retryDirectoryChange: {
 		id: 'error-modal.retry-directory-change',
@@ -142,7 +142,7 @@ const messages = defineMessages({
 	stateInitText: {
 		id: 'error-modal.state-init-text',
 		defaultMessage:
-			'Revoria failed to load correctly. This may be because of a corrupted file, or because the app is missing crucial files.',
+			'Levoria failed to load correctly. This may be because of a corrupted file, or because the app is missing crucial files.',
 	},
 	stateInitFixWays: {
 		id: 'error-modal.state-init-fix-ways',
@@ -158,7 +158,7 @@ const messages = defineMessages({
 	},
 	noLoaderText: {
 		id: 'error-modal.no-loader-text',
-		defaultMessage: 'Revoria failed to find the loader version for this instance.',
+		defaultMessage: 'Levoria failed to find the loader version for this instance.',
 	},
 	noLoaderRepairText: {
 		id: 'error-modal.no-loader-repair-text',
@@ -220,7 +220,7 @@ const messages = defineMessages({
 	migrationBackupText: {
 		id: 'error-modal.migration.backup-text',
 		defaultMessage:
-			'If none of the above steps help, you can try saving a copy of the file app.db to a safe location, such as %appdata%\\Roaming\\Revoria on Windows or ~/Library/Application Support/Revoria on macOS, then deleting the original file and letting the app re-create the database file. Note that this may cause data loss inside the app, so make sure to back up your launcher data before applying these fixes.',
+			'If none of the above steps help, you can try saving a copy of the file app.db to a safe location, such as %appdata%\\Roaming\\Levoria on Windows or ~/Library/Application Support/Levoria on macOS, then deleting the original file and letting the app re-create the database file. Note that this may cause data loss inside the app, so make sure to back up your launcher data before applying these fixes.',
 	},
 	migrationFixUnixTitle: {
 		id: 'error-modal.migration.fix-unix-title',

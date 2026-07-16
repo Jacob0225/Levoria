@@ -8,7 +8,11 @@
 						:tags="{ loaders: allLoaders ?? [], gameVersions: allGameVersions ?? [] }"
 						class="project-sidebar-section"
 					/>
-					<ProjectSidebarLinks link-target="_blank" :project="data" class="project-sidebar-section" />
+					<ProjectSidebarLinks
+						link-target="_blank"
+						:project="data"
+						class="project-sidebar-section"
+					/>
 				</template>
 				<template v-else>
 					<div class="project-sidebar-section">
@@ -40,8 +44,12 @@
 				<ProjectSidebarCreators
 					:organization="null"
 					:members="members"
-					:org-link="isCurseForge ? () => '#' : (slug) => `https://modrinth.com/organization/${slug}`"
-					:user-link="isCurseForge ? () => '#' : (username) => `https://modrinth.com/user/${username}`"
+					:org-link="
+						isCurseForge ? () => '#' : (slug) => `https://modrinth.com/organization/${slug}`
+					"
+					:user-link="
+						isCurseForge ? () => '#' : (username) => `https://modrinth.com/user/${username}`
+					"
 					link-target="_blank"
 					class="project-sidebar-section"
 				/>
@@ -148,7 +156,10 @@
 					<div
 						v-if="!$route.path.includes('/versions')"
 						class="markdown-body"
-						v-html="cfDescription || `<p class='text-secondary'>${formatMessage(messages.noDescription)}</p>`"
+						v-html="
+							cfDescription ||
+							`<p class='text-secondary'>${formatMessage(messages.noDescription)}</p>`
+						"
 					/>
 					<div v-else>
 						<div v-if="cfFiles.length === 0" class="py-6 text-center text-secondary">
@@ -248,26 +259,26 @@
 
 <script setup lang="ts">
 import {
-    BookmarkIcon,
-    CheckIcon,
-    ClipboardCopyIcon,
-    DownloadIcon,
-    ExternalIcon,
-    GlobeIcon,
-    HeartIcon,
-    MoreVerticalIcon,
-    ReportIcon,
+	BookmarkIcon,
+	CheckIcon,
+	ClipboardCopyIcon,
+	DownloadIcon,
+	ExternalIcon,
+	GlobeIcon,
+	HeartIcon,
+	MoreVerticalIcon,
+	ReportIcon,
 } from '@modrinth/assets'
 import {
-    ButtonStyled,
-    injectNotificationManager,
-    OverflowMenu,
-    ProjectBackgroundGradient,
-    ProjectHeader,
-    ProjectSidebarCompatibility,
-    ProjectSidebarCreators,
-    ProjectSidebarDetails,
-    ProjectSidebarLinks,
+	ButtonStyled,
+	injectNotificationManager,
+	OverflowMenu,
+	ProjectBackgroundGradient,
+	ProjectHeader,
+	ProjectSidebarCompatibility,
+	ProjectSidebarCreators,
+	ProjectSidebarDetails,
+	ProjectSidebarLinks,
 } from '@modrinth/ui'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { defineMessages, useVIntl } from '@vintl/vintl'
@@ -281,20 +292,20 @@ import InstanceIndicator from '@/components/ui/InstanceIndicator.vue'
 import NavTabs from '@/components/ui/NavTabs.vue'
 import { get_project, get_team, get_version_many } from '@/helpers/cache.js'
 import {
-    constructCurseForgeCdnUrl,
-    type CurseForgeModFile,
-    formatCurseForgeFileSize,
-    getCurseForgeFileDownloadUrl,
-    getCurseForgeMod,
-    getCurseForgeModDescription,
-    getCurseForgeModFiles,
-    getCurseForgeProjectUrl,
-    getCurseForgeReleaseType,
+	constructCurseForgeCdnUrl,
+	type CurseForgeModFile,
+	formatCurseForgeFileSize,
+	getCurseForgeFileDownloadUrl,
+	getCurseForgeMod,
+	getCurseForgeModDescription,
+	getCurseForgeModFiles,
+	getCurseForgeProjectUrl,
+	getCurseForgeReleaseType,
 } from '@/helpers/curseforge'
 import {
-    add_project_from_path,
-    get as getInstance,
-    get_projects as getInstanceProjects,
+	add_project_from_path,
+	get as getInstance,
+	get_projects as getInstanceProjects,
 } from '@/helpers/profile'
 import { get_categories, get_game_versions, get_loaders } from '@/helpers/tags'
 import { downloadUrlToTemp } from '@/helpers/utils'
@@ -470,9 +481,7 @@ async function fetchProjectData() {
 
 		const cfCategories = (mod.categories ?? []).map((c) => c.name)
 		const gameVersionsFromFiles = [
-			...new Set(
-				(files?.data ?? []).flatMap((f: CurseForgeModFile) => f.gameVersions ?? []),
-			),
+			...new Set((files?.data ?? []).flatMap((f: CurseForgeModFile) => f.gameVersions ?? [])),
 		].filter((v) => /^\d+\.\d+/.test(v))
 
 		members.value = (mod.authors ?? []).map((a) => ({
@@ -508,7 +517,8 @@ async function fetchProjectData() {
 			source_url: mod.links?.sourceUrl ?? null,
 			issues_url: mod.links?.issuesUrl ?? null,
 			wiki_url: mod.links?.wikiUrl ?? null,
-			link: mod.links?.websiteUrl ?? getCurseForgeProjectUrl(String(route.query.t ?? 'mod'), mod.slug),
+			link:
+				mod.links?.websiteUrl ?? getCurseForgeProjectUrl(String(route.query.t ?? 'mod'), mod.slug),
 		}
 		breadcrumbs.setName(formatMessage(messages.breadcrumbProject), data.value.title)
 		return

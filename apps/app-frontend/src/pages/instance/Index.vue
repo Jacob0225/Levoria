@@ -260,14 +260,7 @@ import { trackEvent } from '@/helpers/analytics'
 import { get_project, get_version_many } from '@/helpers/cache.js'
 import { process_listener, profile_listener } from '@/helpers/events'
 import { get_by_profile_path } from '@/helpers/process'
-import {
-	createShortcut,
-	finish_install,
-	get,
-	get_full_path,
-	kill,
-	run,
-} from '@/helpers/profile'
+import { createShortcut, finish_install, get, get_full_path, kill, run } from '@/helpers/profile'
 import { getOS, showProfileInFolder } from '@/helpers/utils.js'
 import { handleSevereError } from '@/store/error.js'
 import { useBreadcrumbs, useLoading } from '@/store/state'
@@ -433,14 +426,22 @@ const tabs = computed(() => {
 	if (!isOnInstanceRoute.value || !hasValidProfilePathId.value) return []
 	return [
 		{ label: formatMessage(messages.tabContent), href: `${basePath.value}`, icon: BoxesIcon },
-		{ label: formatMessage(messages.tabFiles), href: `${basePath.value}/files`, icon: FolderOpenIcon },
+		{
+			label: formatMessage(messages.tabFiles),
+			href: `${basePath.value}/files`,
+			icon: FolderOpenIcon,
+		},
 		{ label: formatMessage(messages.tabWorlds), href: `${basePath.value}/worlds`, icon: GlobeIcon },
 		{
 			label: formatMessage(messages.tabScreenshots),
 			href: `${basePath.value}/screenshots`,
 			icon: ImageIcon,
 		},
-		{ label: formatMessage(messages.tabLogs), href: `${basePath.value}/logs`, icon: TerminalSquareIcon },
+		{
+			label: formatMessage(messages.tabLogs),
+			href: `${basePath.value}/logs`,
+			icon: TerminalSquareIcon,
+		},
 	]
 })
 

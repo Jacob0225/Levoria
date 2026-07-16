@@ -1240,7 +1240,7 @@ export async function downloadCustomTheme(theme: CustomTheme) {
 		defaultPath: `${safeName || 'theme'}.revoria-theme.json`,
 		filters: [
 			{
-				name: 'Revoria Theme',
+				name: 'Levoria Theme',
 				extensions: ['revoria-theme.json', 'json'],
 			},
 		],

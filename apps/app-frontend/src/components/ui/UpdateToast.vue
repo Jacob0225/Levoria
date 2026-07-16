@@ -48,12 +48,12 @@ const messages = defineMessages({
 	autoDownloadBody: {
 		id: 'app.update-toast.body.auto-download',
 		defaultMessage:
-			'Revoria v{version} is being prepared in the background. We will let you know when it is ready to install.',
+			'Levoria v{version} is being prepared in the background. We will let you know when it is ready to install.',
 	},
 	meteredBody: {
 		id: 'app.update-toast.body.metered',
 		defaultMessage:
-			'Revoria v{version} is available. Since you are on a metered network, the update was not downloaded automatically.',
+			'Levoria v{version} is available. Since you are on a metered network, the update was not downloaded automatically.',
 	},
 	download: {
 		id: 'app.update-toast.download',
@@ -69,7 +69,7 @@ const messages = defineMessages({
 	},
 	downloadingBody: {
 		id: 'app.update-toast.body.downloading',
-		defaultMessage: 'Downloading Revoria v{version}. You can keep using the launcher while this finishes.',
+		defaultMessage: 'Downloading Levoria v{version}. You can keep using the launcher while this finishes.',
 	},
 	downloadingProgress: {
 		id: 'app.update-toast.progress',
@@ -86,7 +86,7 @@ const messages = defineMessages({
 	downloadedBody: {
 		id: 'app.update-toast.body.download-complete',
 		defaultMessage:
-			'Revoria v{version} has finished downloading. Restart now to apply the update, or install it automatically when you close the launcher.',
+			'Levoria v{version} has finished downloading. Restart now to apply the update, or install it automatically when you close the launcher.',
 	},
 	restart: {
 		id: 'app.update-toast.restart',
@@ -162,7 +162,7 @@ const messages = defineMessages({
 						</button>
 					</ButtonStyled>
 					<ButtonStyled>
-						<a href="https://github.com/imsawiq/Revoria/releases/latest">
+						<a href="https://github.com/imsawiq/Levoria/releases/latest">
 							{{ formatMessage(messages.changelog) }} <ExternalIcon />
 						</a>
 					</ButtonStyled>

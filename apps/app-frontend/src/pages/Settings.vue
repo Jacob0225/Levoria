@@ -21,11 +21,11 @@ const { formatMessage } = useVIntl()
 const messages = defineMessages({
 	title: {
 		id: 'app.settings.title',
-		defaultMessage: 'Настройки',
+		defaultMessage: 'Settings',
 	},
 	appVersion: {
 		id: 'app.settings.footer.version',
-		defaultMessage: 'Revoria {version}',
+		defaultMessage: 'Levoria {version}',
 	},
 	baseVersion: {
 		id: 'app.settings.footer.base-version',
@@ -41,8 +41,8 @@ breadcrumbs.setRootContext({ name: formatMessage(messages.title), link: '/settin
 
 const version = await getVersion()
 const modrinthBaseVersion = '0.10.2401'
-const osPlatform = getOsPlatform()
-const osVersion = getOsVersion()
+const osPlatform = await getOsPlatform()
+const osVersion = await getOsVersion()
 const systemThemeMediaQuery =
 	typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null
 const settingsLogoUrl = computed(() =>
@@ -112,7 +112,7 @@ function formatPlatform(platform: string) {
 						type="button"
 						@click="devModeCount"
 					>
-						<img :src="settingsLogoUrl" alt="Revoria" class="settings-sidebar__logo-image" />
+						<img :src="settingsLogoUrl" alt="Levoria" class="settings-sidebar__logo-image" />
 					</button>
 					<div class="settings-sidebar__brand-copy">
 						<h1>{{ formatMessage(messages.title) }}</h1>

@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import {
-	PaletteIcon,
-	SettingsIcon,
-} from '@modrinth/assets'
+import { PaletteIcon, SettingsIcon } from '@modrinth/assets'
 import { TabbedModal } from '@modrinth/ui'
 import { getVersion } from '@tauri-apps/api/app'
 import { platform as getOsPlatform, version as getOsVersion } from '@tauri-apps/plugin-os'
@@ -40,8 +37,8 @@ defineExpose({ show, isOpen })
 
 const version = await getVersion()
 const modrinthBaseVersion = '0.10.2401'
-const osPlatform = getOsPlatform()
-const osVersion = getOsVersion()
+const osPlatform = await getOsPlatform()
+const osVersion = await getOsVersion()
 const settings = ref(await get())
 const systemThemeMediaQuery =
 	typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null
@@ -77,11 +74,11 @@ const messages = defineMessages({
 	},
 	settingsTitle: {
 		id: 'app.settings.title',
-		defaultMessage: 'Настройки',
+		defaultMessage: 'Settings',
 	},
 	appVersion: {
 		id: 'app.settings.footer.version',
-		defaultMessage: 'Revoria {version}',
+		defaultMessage: 'Levoria {version}',
 	},
 	baseVersion: {
 		id: 'app.settings.footer.base-version',
@@ -90,12 +87,7 @@ const messages = defineMessages({
 })
 </script>
 <template>
-	<ModalWrapper
-		ref="modal"
-		:width="'928px'"
-		:min-width="'928px'"
-		:max-width="'928px'"
-	>
+	<ModalWrapper ref="modal" :width="'928px'" :min-width="'928px'" :max-width="'928px'">
 		<template #title>
 			<span class="flex items-center gap-2 text-lg font-extrabold text-contrast">
 				<SettingsIcon /> {{ formatMessage(messages.settingsTitle) }}
@@ -121,7 +113,7 @@ const messages = defineMessages({
 							}"
 							@click="devModeCount"
 						>
-							<img :src="settingsLogoUrl" alt="Revoria" class="settings-logo-image" />
+							<img :src="settingsLogoUrl" alt="Levoria" class="settings-logo-image" />
 						</button>
 						<div>
 							<p class="m-0">{{ formatMessage(messages.appVersion, { version }) }}</p>

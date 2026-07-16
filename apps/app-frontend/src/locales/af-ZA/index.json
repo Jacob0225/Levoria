@@ -24,13 +24,13 @@
     "message": "Hulpbronbestuur"
   },
   "app.update-toast.body": {
-    "message": "Modrinth App v{version} is gereed om te installeer! Herlaai nou werk, of outomaties wanneer jy naby Modrinth App."
+    "message": "Levoria App v{version} is gereed om te installeer! Herlaai nou werk, of outomaties wanneer jy naby Levoria App."
   },
   "app.update-toast.body.download-complete": {
-    "message": "Modrinth App v{version} klaar afgelaai. Herlaai nou werk, of outomaties wanneer jy naby Modrinth App."
+    "message": "Levoria App v{version} klaar afgelaai. Herlaai nou werk, of outomaties wanneer jy naby Levoria App."
   },
   "app.update-toast.body.metered": {
-    "message": "Modrinth App v{version} is nou beskikbaar! Aangesien jy op'n gemeterde netwerk, ons het nie outomaties laai dit."
+    "message": "Levoria App v{version} is nou beskikbaar! Aangesien jy op'n gemeterde netwerk, ons het nie outomaties laai dit."
   },
   "app.update-toast.changelog": {
     "message": "Alle veranderinge"
@@ -264,7 +264,7 @@
     "message": "{loader} is nie beskikbaar Vir Minecraft {version} nie. Probeer'n ander mod loader."
   },
   "instance.settings.tabs.installation.no-modpack-found": {
-    "message": "Hierdie geval is gekoppel aan'n modpack, maar die modpack kon nie gevind word op Modrinth."
+    "message": "Hierdie geval is gekoppel aan'n modpack, maar die modpack kon nie gevind word op Levoria."
   },
   "instance.settings.tabs.installation.platform": {
     "message": "Basis"

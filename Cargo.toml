@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
 	"apps/app",
+	"apps/app-sidecar",
 	"packages/app-lib",
 	"packages/ariadne",
 	"packages/daedalus",
@@ -25,6 +26,7 @@ actix-ws = "0.3.0"
 arc-swap = "1.7.1"
 argon2 = { version = "0.5.3", features = ["std"] }
 ariadne = { path = "packages/ariadne" }
+arboard = "3.4.1"
 async-compression = { version = "0.4.32", default-features = false }
 async-recursion = "1.1.1"
 async-stripe = { version = "0.41.0", default-features = false, features = [

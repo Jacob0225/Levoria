@@ -16,11 +16,13 @@ type Particle = {
 }
 
 const themeStore = useTheming()
-const MAX_EFFECT_FPS = 36
-const MAX_EFFECT_DPR = 1.25
+const MAX_EFFECT_FPS = 30
+const MAX_EFFECT_DPR = 1
 
 const effect = computed(() => themeStore.backgroundEffect as EffectType)
-const intensity = computed(() => Math.max(10, Math.min(400, themeStore.backgroundEffectIntensity)) / 100)
+const intensity = computed(
+	() => Math.max(10, Math.min(400, themeStore.backgroundEffectIntensity)) / 100,
+)
 
 const canvasEl = ref<HTMLCanvasElement | null>(null)
 let ctx: CanvasRenderingContext2D | null = null

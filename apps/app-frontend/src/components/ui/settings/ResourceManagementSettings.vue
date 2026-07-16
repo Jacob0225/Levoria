@@ -47,7 +47,7 @@ const messages = defineMessages({
 	appCacheDescription: {
 		id: 'settings.resource.app-cache.description',
 		defaultMessage:
-			'The Modrinth app stores a cache of data to speed up loading. This can be purged to force the app to reload data. This may slow down the app temporarily.',
+			'Levoria stores a cache of data to speed up loading. This can be purged to force the app to reload data. This may slow down the app temporarily.',
 	},
 	maxConcurrentDownloadsTitle: {
 		id: 'settings.resource.max-concurrent-downloads.title',

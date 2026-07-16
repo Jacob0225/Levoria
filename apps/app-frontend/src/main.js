@@ -125,7 +125,7 @@ app.config.errorHandler = (error, instance, info) => {
 
 Sentry.init({
 	app,
-	dsn: '', // Disabled — original Modrinth Sentry DSN returns 403
+	dsn: '', // Disabled for the Electron build
 	integrations: [Sentry.browserTracingIntegration({ router })],
 	tracesSampleRate: 0.1,
 	enabled: false,

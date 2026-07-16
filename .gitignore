@@ -72,3 +72,4 @@ apps/app/tauri.updater.key.pub
 
 # labrinth demo fixtures
 apps/labrinth/fixtures/demo
+/electron/out

@@ -79,21 +79,6 @@
 						<MicrosoftIcon v-if="!microsoftLoginDisabled" />
 						<SpinnerIcon v-else class="animate-spin" />
 					</Button>
-					<Button
-						v-tooltip="formatMessage(messages.addOfflineAccount)"
-						icon-only
-						@click="showOfflineLoginModal()"
-					>
-						<PirateIcon />
-					</Button>
-					<Button
-						v-tooltip="formatMessage(messages.logViaElyBy)"
-						icon-only
-						@click="showElybyLoginModal()"
-					>
-						<ElyByIcon v-if="!elybyLoginDisabled" />
-						<SpinnerIcon v-else class="animate-spin" />
-					</Button>
 				</div>
 				<div v-if="displayAccounts.length > 0" class="account-group">
 					<div v-for="account in displayAccounts" :key="account.profile.id" class="account-row">
@@ -116,21 +101,6 @@
 				<div v-if="accounts.length > 0" class="login-section account centered">
 					<Button v-tooltip="formatMessage(messages.logViaMicrosoft)" icon-only @click="login()">
 						<MicrosoftIcon v-if="!microsoftLoginDisabled" />
-						<SpinnerIcon v-else class="animate-spin" />
-					</Button>
-					<Button
-						v-tooltip="formatMessage(messages.addOfflineAccount)"
-						icon-only
-						@click="showOfflineLoginModal()"
-					>
-						<PirateIcon />
-					</Button>
-					<Button
-						v-tooltip="formatMessage(messages.logViaElyBy)"
-						icon-only
-						@click="showElybyLoginModal()"
-					>
-						<ElyByIcon v-if="!elybyLoginDisabled" />
 						<SpinnerIcon v-else class="animate-spin" />
 					</Button>
 				</div>
@@ -178,21 +148,6 @@
 							<MicrosoftIcon v-if="!microsoftLoginDisabled" />
 							<SpinnerIcon v-else class="animate-spin" />
 						</Button>
-						<Button
-							v-tooltip="formatMessage(messages.addOfflineAccount)"
-							icon-only
-							@click="showOfflineLoginModal()"
-						>
-							<PirateIcon />
-						</Button>
-						<Button
-							v-tooltip="formatMessage(messages.logViaElyBy)"
-							icon-only
-							@click="showElybyLoginModal()"
-						>
-							<ElyByIcon v-if="!elybyLoginDisabled" />
-							<SpinnerIcon v-else class="animate-spin" />
-						</Button>
 					</div>
 					<div v-if="displayAccounts.length > 0" class="account-group">
 						<div v-for="account in displayAccounts" :key="account.profile.id" class="account-row">
@@ -217,181 +172,18 @@
 							<MicrosoftIcon v-if="!microsoftLoginDisabled" />
 							<SpinnerIcon v-else class="animate-spin" />
 						</Button>
-						<Button
-							v-tooltip="formatMessage(messages.addOfflineAccount)"
-							icon-only
-							@click="showOfflineLoginModal()"
-						>
-							<PirateIcon />
-						</Button>
-						<Button
-							v-tooltip="formatMessage(messages.logViaElyBy)"
-							icon-only
-							@click="showElybyLoginModal()"
-						>
-							<ElyByIcon v-if="!elybyLoginDisabled" />
-							<SpinnerIcon v-else class="animate-spin" />
-						</Button>
 					</div>
 				</Card>
 			</transition>
 		</Teleport>
 	</div>
-	<ModalWrapper
-		ref="addElybyModal"
-		class="modal"
-		:header="formatMessage(messages.authenticateElyBy)"
-	>
-		<ModalWrapper
-			ref="requestElybyTwoFactorCodeModal"
-			class="modal"
-			:header="formatMessage(messages.elyByRequested2fa)"
-		>
-			<div class="flex flex-col gap-4 px-6 py-5">
-				<label class="label">{{ formatMessage(messages.enter2faCode) }}</label>
-				<input
-					v-model="elybyTwoFactorCode"
-					type="text"
-					:placeholder="formatMessage(messages.twoFactorPlaceholder)"
-					class="input"
-				/>
-				<div class="mt-6 ml-auto">
-					<Button icon-only color="primary" class="continue-button" @click="addElybyProfile()">
-						{{ formatMessage(messages.continueAction) }}
-					</Button>
-				</div>
-			</div>
-		</ModalWrapper>
-		<div class="flex flex-col gap-4 px-6 py-5">
-			<label class="label">{{ formatMessage(messages.enterPlayerNameOrEmail) }}</label>
-			<input
-				v-model="elybyLogin"
-				type="text"
-				:placeholder="formatMessage(messages.playerNameOrEmailPlaceholder)"
-				class="input"
-			/>
-			<label class="label">{{ formatMessage(messages.enterPassword) }}</label>
-			<input
-				v-model="elybyPassword"
-				type="password"
-				:placeholder="formatMessage(messages.passwordPlaceholder)"
-				class="input"
-			/>
-			<div class="mt-6 ml-auto">
-				<Button icon-only color="primary" class="continue-button" @click="addElybyProfile()">
-					{{ formatMessage(messages.login) }}
-				</Button>
-			</div>
-		</div>
-	</ModalWrapper>
-	<ModalWrapper
-		ref="addOfflineModal"
-		class="modal"
-		:header="formatMessage(messages.addOfflineAccountHeader)"
-	>
-		<div class="flex flex-col gap-4 px-6 py-5">
-			<label class="label">{{ formatMessage(messages.enterPlayerName) }}</label>
-			<input
-				v-model="offlinePlayerName"
-				type="text"
-				:placeholder="formatMessage(messages.playerNamePlaceholder)"
-				class="input"
-			/>
-			<div class="mt-6 ml-auto">
-				<Button icon-only color="primary" class="continue-button" @click="addOfflineProfile()">
-					{{ formatMessage(messages.login) }}
-				</Button>
-			</div>
-		</div>
-	</ModalWrapper>
-	<ModalWrapper
-		ref="authenticationElybyErrorModal"
-		class="modal"
-		:header="formatMessage(messages.errorAuthElyByHeader)"
-	>
-		<div class="flex flex-col gap-4 px-6 py-5">
-			<label class="text-base font-medium text-red-700">
-				{{ formatMessage(messages.errorWhileLoggingIn) }}
-			</label>
-
-			<div class="mt-6 ml-auto">
-				<Button color="primary" class="retry-button" @click="retryAddElybyProfile">
-					{{ formatMessage(messages.tryAgain) }}
-				</Button>
-			</div>
-		</div>
-	</ModalWrapper>
-	<ModalWrapper
-		ref="inputElybyErrorModal"
-		class="modal"
-		:header="formatMessage(messages.errorInputElyByHeader)"
-	>
-		<div class="flex flex-col gap-4 px-6 py-5">
-			<label class="text-base font-medium text-red-700">
-				{{ formatMessage(messages.errorAddingElyByAccount) }}
-			</label>
-
-			<ul class="list-disc list-inside text-sm space-y-1">
-				<li>{{ formatMessage(messages.checkPlayerNameOrEmail) }}</li>
-				<li>{{ formatMessage(messages.checkPassword) }}</li>
-			</ul>
-
-			<div class="mt-6 ml-auto">
-				<Button color="primary" class="retry-button" @click="retryAddElybyProfile">
-					{{ formatMessage(messages.tryAgain) }}
-				</Button>
-			</div>
-		</div>
-	</ModalWrapper>
-	<ModalWrapper
-		ref="inputErrorModal"
-		class="modal"
-		:header="formatMessage(messages.errorInputOfflineHeader)"
-	>
-		<div class="flex flex-col gap-4 px-6 py-5">
-			<label class="text-base font-medium text-red-700">
-				{{ formatMessage(messages.errorAddingOfflineAccount) }}
-			</label>
-
-			<ul class="list-disc list-inside text-sm space-y-1">
-				<li>{{ formatMessage(messages.checkPlayerName) }}</li>
-				<li>
-					{{
-						formatMessage(messages.playerNameLengthRule, {
-							min: minOfflinePlayerNameLength,
-							max: maxOfflinePlayerNameLength,
-						})
-					}}
-				</li>
-			</ul>
-
-			<div class="mt-6 ml-auto">
-				<Button color="primary" class="retry-button" @click="retryAddOfflineProfile">
-					{{ formatMessage(messages.tryAgain) }}
-				</Button>
-			</div>
-		</div>
-	</ModalWrapper>
-	<ModalWrapper
-		ref="exceptionErrorModal"
-		class="modal"
-		:header="formatMessage(messages.unexpectedErrorHeader)"
-	>
-		<div class="modal-body">
-			<label class="label">{{ formatMessage(messages.unexpectedErrorBody) }}</label>
-		</div>
-	</ModalWrapper>
 </template>
 
 <script setup>
 import {
 	DropdownIcon,
-	ElyByIcon as Elyby,
-	ElyByIcon,
 	MicrosoftIcon as License,
 	MicrosoftIcon,
-	PirateIcon as Offline,
-	PirateIcon,
 	SpinnerIcon,
 	TrashIcon,
 } from '@modrinth/assets'
@@ -399,14 +191,10 @@ import { Avatar, Button, Card, injectNotificationManager } from '@modrinth/ui'
 import { defineMessages, useVIntl } from '@vintl/vintl'
 import { computed, onBeforeUnmount, onMounted, onUnmounted, ref, Teleport } from 'vue'
 
-import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'
 import { trackEvent } from '@/helpers/analytics'
 import {
-	elyby_auth_authenticate,
-	elyby_login,
 	get_default_user,
 	login as login_flow,
-	offline_login,
 	remove_user,
 	set_default_user,
 	users,
@@ -426,103 +214,6 @@ const messages = defineMessages({
 	logOut: { id: 'accounts-card.log-out', defaultMessage: 'Log out' },
 	notSignedIn: { id: 'accounts-card.not-signed-in', defaultMessage: 'Not signed in' },
 	logViaMicrosoft: { id: 'accounts-card.log-via-microsoft', defaultMessage: 'Log via Microsoft' },
-	addOfflineAccount: {
-		id: 'accounts-card.add-offline-account',
-		defaultMessage: 'Add offline account',
-	},
-	logViaElyBy: { id: 'accounts-card.log-via-elyby', defaultMessage: 'Log via Ely.by' },
-	authenticateElyBy: {
-		id: 'accounts-card.authenticate-elyby',
-		defaultMessage: 'Authenticate with Ely.by',
-	},
-	elyByRequested2fa: {
-		id: 'accounts-card.elyby-requested-2fa',
-		defaultMessage: 'Ely.by requested 2FA code for authentication',
-	},
-	enter2faCode: { id: 'accounts-card.enter-2fa-code', defaultMessage: 'Enter your 2FA code' },
-	twoFactorPlaceholder: {
-		id: 'accounts-card.2fa-placeholder',
-		defaultMessage: 'Your 2FA code here...',
-	},
-	continueAction: { id: 'action.continue', defaultMessage: 'Continue' },
-	enterPlayerNameOrEmail: {
-		id: 'accounts-card.enter-player-name-or-email',
-		defaultMessage: 'Enter your player name or email (preferred)',
-	},
-	playerNameOrEmailPlaceholder: {
-		id: 'accounts-card.player-name-or-email-placeholder',
-		defaultMessage: 'Your player name or email here...',
-	},
-	enterPassword: { id: 'accounts-card.enter-password', defaultMessage: 'Enter your password' },
-	passwordPlaceholder: {
-		id: 'accounts-card.password-placeholder',
-		defaultMessage: 'Your password here...',
-	},
-	login: { id: 'auth.login', defaultMessage: 'Login' },
-	addOfflineAccountHeader: {
-		id: 'accounts-card.add-offline-account-header',
-		defaultMessage: 'Add new offline account',
-	},
-	enterPlayerName: {
-		id: 'accounts-card.enter-player-name',
-		defaultMessage: 'Enter your player name',
-	},
-	playerNamePlaceholder: {
-		id: 'accounts-card.player-name-placeholder',
-		defaultMessage: 'Your player name here...',
-	},
-	errorAuthElyByHeader: {
-		id: 'accounts-card.error-auth-elyby-header',
-		defaultMessage: 'Error while proceeding authentication event with Ely.by',
-	},
-	errorWhileLoggingIn: {
-		id: 'accounts-card.error-while-logging-in',
-		defaultMessage: 'An error occurred while logging in.',
-	},
-	tryAgain: { id: 'action.try-again', defaultMessage: 'Try again' },
-	errorInputElyByHeader: {
-		id: 'accounts-card.error-input-elyby-header',
-		defaultMessage: 'Error while proceeding input event with Ely.by',
-	},
-	errorAddingElyByAccount: {
-		id: 'accounts-card.error-adding-elyby-account',
-		defaultMessage:
-			'An error occurred while adding the Ely.by account. Please follow the instructions below.',
-	},
-	checkPlayerNameOrEmail: {
-		id: 'accounts-card.check-player-name-or-email',
-		defaultMessage: 'Check that you have entered the correct player name or email.',
-	},
-	checkPassword: {
-		id: 'accounts-card.check-password',
-		defaultMessage: 'Check that you have entered the correct password.',
-	},
-	errorInputOfflineHeader: {
-		id: 'accounts-card.error-input-offline-header',
-		defaultMessage: 'Error while proceeding input event with offline account',
-	},
-	errorAddingOfflineAccount: {
-		id: 'accounts-card.error-adding-offline-account',
-		defaultMessage:
-			'An error occurred while adding the offline account. Please follow the instructions below.',
-	},
-	checkPlayerName: {
-		id: 'accounts-card.check-player-name',
-		defaultMessage: 'Check that you have entered the correct player name.',
-	},
-	playerNameLengthRule: {
-		id: 'accounts-card.player-name-length-rule',
-		defaultMessage:
-			'Player name must be at least {min} characters long and no more than {max} characters.',
-	},
-	unexpectedErrorHeader: {
-		id: 'accounts-card.unexpected-error-header',
-		defaultMessage: 'Unexpected error occurred',
-	},
-	unexpectedErrorBody: {
-		id: 'accounts-card.unexpected-error-body',
-		defaultMessage: 'An unexpected error has occurred. Please try again later.',
-	},
 })
 
 const props = defineProps({
@@ -538,174 +229,10 @@ const emit = defineEmits(['change'])
 
 const accounts = ref({})
 const microsoftLoginDisabled = ref(false)
-const elybyLoginDisabled = ref(false)
 const defaultUser = ref()
 
-// [AR] • Feature
-const clientToken = 'revoria'
-const addOfflineModal = ref(null)
-const addElybyModal = ref(null)
-const requestElybyTwoFactorCodeModal = ref(null)
-const authenticationElybyErrorModal = ref(null)
-const inputElybyErrorModal = ref(null)
-const inputErrorModal = ref(null)
-const exceptionErrorModal = ref(null)
-const offlinePlayerName = ref('')
-const elybyLogin = ref('')
-const elybyPassword = ref('')
-const elybyTwoFactorCode = ref('')
-const minOfflinePlayerNameLength = 2
-const maxOfflinePlayerNameLength = 20
-
-// [AR] • Feature
-function getAccountType(account) {
-	switch (account.account_type) {
-		case 'microsoft':
-			return License
-		case 'pirate':
-			return Offline
-		case 'elyby':
-			return Elyby
-	}
-}
-
-// [AR] • Feature
-function showOfflineLoginModal() {
-	addOfflineModal.value?.show()
-}
-
-// [AR] • Feature
-function showElybyLoginModal() {
-	addElybyModal.value?.show()
-}
-
-// [AR] • Feature
-function retryAddOfflineProfile() {
-	inputErrorModal.value?.hide()
-	clearOfflineFields()
-	showOfflineLoginModal()
-}
-
-// [AR] • Feature
-function retryAddElybyProfile() {
-	authenticationElybyErrorModal.value?.hide()
-	inputElybyErrorModal.value?.hide()
-	clearElybyFields()
-	showElybyLoginModal()
-}
-
-// [AR] • Feature
-function clearElybyFields() {
-	elybyLogin.value = ''
-	elybyPassword.value = ''
-	elybyTwoFactorCode.value = ''
-}
-
-// [AR] • Feature
-function clearOfflineFields() {
-	offlinePlayerName.value = ''
-}
-
-// [AR] • Feature
-async function addOfflineProfile() {
-	const name = offlinePlayerName.value.trim()
-	const isValidName =
-		name.length >= minOfflinePlayerNameLength && name.length <= maxOfflinePlayerNameLength
-
-	if (!isValidName) {
-		addOfflineModal.value?.hide()
-		inputErrorModal.value?.show()
-		clearOfflineFields()
-		return
-	}
-
-	try {
-		const result = await offline_login(name)
-
-		addOfflineModal.value?.hide()
-
-		if (result) {
-			await setAccount(result)
-			await refreshValues()
-		} else {
-			exceptionErrorModal.value?.show()
-		}
-	} catch (error) {
-		handleError(error)
-		exceptionErrorModal.value?.show()
-	} finally {
-		clearOfflineFields()
-	}
-}
-
-// [AR] • Feature
-async function addElybyProfile() {
-	if (!elybyLogin.value || !elybyPassword.value) {
-		addElybyModal.value?.hide()
-		inputElybyErrorModal.value?.show()
-		clearElybyFields()
-		return
-	}
-	elybyLoginDisabled.value = true
-
-	const login = elybyLogin.value.trim()
-	let password = elybyPassword.value.trim()
-	const twoFactorCode = elybyTwoFactorCode.value.trim()
-	if (password && twoFactorCode) {
-		password = `${password}:${twoFactorCode}`
-	}
-
-	try {
-		const raw_result = await elyby_auth_authenticate(login, password, clientToken)
-
-		const json_data = JSON.parse(raw_result)
-
-		console.log(json_data?.error)
-		console.log(json_data?.errorMessage)
-
-		if (!json_data.accessToken) {
-			if (
-				json_data.error === 'ForbiddenOperationException' &&
-				json_data.errorMessage?.includes('two factor')
-			) {
-				requestElybyTwoFactorCodeModal.value?.show()
-				return
-			}
-
-			addElybyModal.value?.hide()
-			requestElybyTwoFactorCodeModal.value?.hide()
-			authenticationElybyErrorModal.value?.show()
-			return
-		}
-
-		const accessToken = json_data.accessToken
-		const selectedProfileId = convertRawStringToUUIDv4(json_data.selectedProfile.id)
-		const selectedProfileName = json_data.selectedProfile.name
-
-		const result = await elyby_login(selectedProfileId, selectedProfileName, accessToken)
-
-		addElybyModal.value?.hide()
-		requestElybyTwoFactorCodeModal.value?.hide()
-
-		clearElybyFields()
-
-		await setAccount(result)
-		await refreshValues()
-	} catch (err) {
-		handleError(err)
-		exceptionErrorModal.value?.show()
-	} finally {
-		elybyLoginDisabled.value = false
-	}
-}
-
-// [AR] • Feature
-function convertRawStringToUUIDv4(rawId) {
-	if (rawId.length !== 32) {
-		console.warn('Invalid UUID string:', rawId)
-		return rawId
-	}
-	return `${rawId.slice(0, 8)}-${rawId.slice(8, 12)}-${rawId.slice(12, 16)}-${rawId.slice(16, 20)}-${rawId.slice(20)}`
+function getAccountType() {
+	return License
 }
 
 const equippedSkin = ref(null)
@@ -760,8 +287,11 @@ defineExpose({
 })
 await refreshValues()
 
+const microsoftAccounts = computed(() =>
+	accounts.value.filter((account) => account.account_type === 'microsoft'),
+)
 const displayAccounts = computed(() =>
-	accounts.value.filter((account) => defaultUser.value !== account.profile.id),
+	microsoftAccounts.value.filter((account) => defaultUser.value !== account.profile.id),
 )
 
 const avatarUrl = computed(() => {
@@ -796,7 +326,7 @@ function getAccountAvatarUrl(account) {
 }
 
 const selectedAccount = computed(() =>
-	accounts.value.find((account) => account.profile.id === defaultUser.value),
+	microsoftAccounts.value.find((account) => account.profile.id === defaultUser.value),
 )
 
 async function setAccount(account) {
@@ -832,8 +362,8 @@ async function login() {
 const logout = async (id) => {
 	await remove_user(id).catch(handleError)
 	await refreshValues()
-	if (!selectedAccount.value && accounts.value.length > 0) {
-		await setAccount(accounts.value[0])
+	if (!selectedAccount.value && microsoftAccounts.value.length > 0) {
+		await setAccount(microsoftAccounts.value[0])
 		await refreshValues()
 	} else {
 		emit('change')

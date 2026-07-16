@@ -522,3 +522,14 @@ html.slate-mode,
 	--brand-gradient-border: rgba(168, 178, 192, 0.12);
 	--loading-bar-gradient: linear-gradient(to right, var(--color-brand) 0%, #d7dee7 100%);
 }
+
+/* Make the Advanced Rendering switch meaningful in Chromium/Electron. */
+.disable-advanced-rendering,
+.disable-advanced-rendering * {
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+}
+
+.disable-advanced-rendering .app-effects-layer {
+	display: none !important;
+}

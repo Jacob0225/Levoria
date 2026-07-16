@@ -1,0 +1,20 @@
+// Command modules — one per Tauri plugin, plus `host` for top-level commands.
+pub mod auth;
+pub mod cache;
+pub mod friends;
+pub mod host;
+pub mod import;
+pub mod jre;
+pub mod logs;
+pub mod metadata;
+pub mod minecraft_skins;
+pub mod mr_auth;
+pub mod pack;
+pub mod process;
+pub mod profile;
+pub mod profile_create;
+pub mod settings;
+pub mod syncing;
+pub mod tags;
+pub mod utils;
+pub mod worlds;

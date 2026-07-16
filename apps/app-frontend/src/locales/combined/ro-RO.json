@@ -174,7 +174,7 @@
 		"message": "Importați din codul de profil"
 	},
 	"instance.logs.share.text": {
-		"message": "Consultați acest jurnal dintr-o instanță din aplicația Modrinth"
+		"message": "Consultați acest jurnal dintr-o instanță din aplicația Levoria"
 	},
 	"project.about.details.title": {
 		"defaultMessage": "Detalii"
@@ -282,7 +282,7 @@
 		"message": "Selectați mai întâi o instanță."
 	},
 	"servers.region.region-unsupported": {
-		"defaultMessage": "Regiunea nu este listată? <link>Spuneți-ne unde doriți să vedeți în continuare Modrinth Hosting!</link>"
+		"defaultMessage": "Regiunea nu este listată? <link>Spuneți-ne unde doriți să vedeți în continuare Levoria Hosting!</link>"
 	},
 	"copy-address": {
 		"message": "Copiați adresa"
@@ -393,7 +393,7 @@
 		"defaultMessage": "Modpack"
 	},
 	"project.recent-plays.tooltip": {
-		"defaultMessage": "{count} {countPlural, plural, one {recent play} other {recent plays}} de la Modrinth în ultimele 2 săptămâni"
+		"defaultMessage": "{count} {countPlural, plural, one {recent play} other {recent plays}} de la Levoria în ultimele 2 săptămâni"
 	},
 	"servers.backups.item.rename": {
 		"defaultMessage": "Redenumiți"
@@ -594,7 +594,7 @@
 		"defaultMessage": "Nu există conținut instalat"
 	},
 	"settings.appearance.launcher-language.description": {
-		"message": "Selectați limba folosită de Revoria UI."
+		"message": "Selectați limba folosită de Levoria UI."
 	},
 	"skins.delete.confirm.description": {
 		"message": "Aceasta va șterge definitiv pielea selectată. Această acțiune nu poate fi anulată."
@@ -837,7 +837,7 @@
 		"defaultMessage": "Personalizat"
 	},
 	"app.survey.body.secondary": {
-		"message": "Acest feedback va ajunge direct echipei Modrinth și va ajuta la ghidarea actualizărilor viitoare!"
+		"message": "Acest feedback va ajunge direct echipei Levoria și va ajuta la ghidarea actualizărilor viitoare!"
 	},
 	"tag.category.combat": {
 		"defaultMessage": "Luptă"
@@ -855,7 +855,7 @@
 		"defaultMessage": "Descrierea dvs. ar trebui să conțină suficient text simplu sau text alternativ al imaginii, menținându-l accesibil celor care folosesc cititoare de ecran sau cu conexiuni lente la internet."
 	},
 	"error-modal.minecraft-auth.hosts-text-start": {
-		"message": "Lansatorul Revoria a încercat să se conecteze la serviciile Microsoft / Xbox / Minecraft, dar serverul de la distanță a respins conexiunea. Acest lucru poate indica faptul că aceste servicii sunt blocate de fișierul hosts. Vă rugăm să vizitați"
+		"message": "Lansatorul Levoria a încercat să se conecteze la serviciile Microsoft / Xbox / Minecraft, dar serverul de la distanță a respins conexiunea. Acest lucru poate indica faptul că aceste servicii sunt blocate de fișierul hosts. Vă rugăm să vizitați"
 	},
 	"instance.settings.tabs.installation.repair.in-progress": {
 		"message": "Reparație în curs"
@@ -1146,7 +1146,7 @@
 		"defaultMessage": "Core Shaders"
 	},
 	"modal.open-in-app.why-use": {
-		"defaultMessage": "De ce să folosiți aplicația Modrinth"
+		"defaultMessage": "De ce să folosiți aplicația Levoria"
 	},
 	"nags.all-tags-selected.description": {
 		"defaultMessage": "Ați selectat toate {totalAvailableTags, plural, o {# available tag} alte {# available tags}}. Acest lucru încalcă scopul etichetelor, care sunt menite să ajute utilizatorii să găsească proiecte relevante. Vă rugăm să selectați numai etichetele care sunt relevante pentru proiectul dvs."
@@ -1284,7 +1284,7 @@
 		"defaultMessage": "Selectați pictograma"
 	},
 	"app.home.welcome.new": {
-		"message": "Bun venit la Revoria"
+		"message": "Bun venit la Levoria"
 	},
 	"error-modal.get-support": {
 		"message": "Obțineți sprijin"
@@ -1464,7 +1464,7 @@
 		"defaultMessage": "Biomi mari"
 	},
 	"settings.resource.app-cache.description": {
-		"message": "Aplicația Modrinth stochează un cache de date pentru a accelera încărcarea. Acest lucru poate fi curățat pentru a forța aplicația să reîncarce datele. Acest lucru poate încetini temporar aplicația."
+		"message": "Aplicația Levoria stochează un cache de date pentru a accelera încărcarea. Acest lucru poate fi curățat pentru a forța aplicația să reîncarce datele. Acest lucru poate încetini temporar aplicația."
 	},
 	"settings.appearance.default-landing.description": {
 		"message": "Schimbați pagina în care se deschide lansatorul."
@@ -1497,7 +1497,7 @@
 		"message": "română"
 	},
 	"error-modal.no-loader-text": {
-		"message": "Revoria nu a reușit să găsească versiunea de încărcare pentru această instanță."
+		"message": "Levoria nu a reușit să găsească versiunea de încărcare pentru această instanță."
 	},
 	"nags.feature-gallery-image.description": {
 		"defaultMessage": "Imaginea galeriei prezentate este adesea modul în care proiectul dvs. face prima impresie."
@@ -1560,7 +1560,7 @@
 		"defaultMessage": "Eliminat (incompatibil)"
 	},
 	"error-modal.minecraft-auth.network-text-start": {
-		"message": "Se pare că au existat probleme la conectarea Revoria la serverele Microsoft. Acesta este adesea rezultatul unei conexiuni slabe, așa că vă recomandăm să încercați din nou pentru a vedea dacă funcționează. Dacă problemele continuă să persistă, urmați pașii din"
+		"message": "Se pare că au existat probleme la conectarea Levoria la serverele Microsoft. Acesta este adesea rezultatul unei conexiuni slabe, așa că vă recomandăm să încercați din nou pentru a vedea dacă funcționează. Dacă problemele continuă să persistă, urmați pașii din"
 	},
 	"nags.gpl-license-source-required.description": {
 		"defaultMessage": "Your {type, select, mod {mod} plugin {plugin} other {project}} uses a license which requires source code to be available. Please provide a source code link or sources file for each additional version, or consider using a different license."
@@ -1569,7 +1569,7 @@
 		"defaultMessage": "Următorul"
 	},
 	"settings.display.theme.description": {
-		"defaultMessage": "Selectați tema de culoare preferată pentru Modrinth pe acest dispozitiv."
+		"defaultMessage": "Selectați tema de culoare preferată pentru Levoria pe acest dispozitiv."
 	},
 	"project.settings.members.title": {
 		"defaultMessage": "Membrii"
@@ -1617,7 +1617,7 @@
 		"message": "germană (Germania)"
 	},
 	"error-modal.state-init-text": {
-		"message": "Revoria nu s-a încărcat corect. Acest lucru poate fi din cauza unui fișier corupt sau din cauza că aplicației îi lipsesc fișiere esențiale."
+		"message": "Levoria nu s-a încărcat corect. Acest lucru poate fi din cauza unui fișier corupt sau din cauza că aplicației îi lipsesc fișiere esențiale."
 	},
 	"search.filter_type.game_version": {
 		"defaultMessage": "Versiunea jocului"
@@ -1770,7 +1770,7 @@
 		"message": "Nume"
 	},
 	"instance.settings.tabs.installation.no-modpack-found": {
-		"message": "Această instanță este legată de un modpack, dar modpack-ul nu a putut fi găsit pe Modrinth."
+		"message": "Această instanță este legată de un modpack, dar modpack-ul nu a putut fi găsit pe Levoria."
 	},
 	"button.unfollow": {
 		"defaultMessage": "Anulați urmărirea"
@@ -2367,10 +2367,10 @@
 		"message": "Anulați cererea"
 	},
 	"error-modal.directory-read-only-text": {
-		"message": "Se pare că Revoria nu poate scrie în directorul pe care l-ați selectat. Vă rugăm să ajustați permisiunile directorului și să încercați din nou sau să anulați schimbarea directorului."
+		"message": "Se pare că Levoria nu poate scrie în directorul pe care l-ați selectat. Vă rugăm să ajustați permisiunile directorului și să încercați din nou sau să anulați schimbarea directorului."
 	},
 	"app.survey.title": {
-		"message": "Bună, utilizatorul Modrinth!"
+		"message": "Bună, utilizatorul Levoria!"
 	},
 	"affiliate.createdBy": {
 		"defaultMessage": "Creat de {user}"
@@ -2478,7 +2478,7 @@
 		"message": "De ce? Conversiile automate de sfârșit de linie și diferențele de sistem de operare ale Git pot cauza aceste inconsecvențe în timpul versiunilor."
 	},
 	"skins.sign-in.description": {
-		"message": "Vă rugăm să vă conectați la contul dvs. Minecraft pentru a utiliza funcțiile de gestionare a pielii ale aplicației Modrinth."
+		"message": "Vă rugăm să vă conectați la contul dvs. Minecraft pentru a utiliza funcțiile de gestionare a pielii ale aplicației Levoria."
 	},
 	"project-card.date.published.tooltip": {
 		"defaultMessage": "Published {date}"
@@ -2958,7 +2958,7 @@
 		"message": "Pliant"
 	},
 	"omorphia.component.badge.label.modrinth-team": {
-		"defaultMessage": "Echipa Modrinth"
+		"defaultMessage": "Echipa Levoria"
 	},
 	"app.nav.servers": {
 		"message": "Servere"
@@ -2976,7 +2976,7 @@
 		"defaultMessage": "E-mail sau nume de utilizator"
 	},
 	"error-modal.title.state-init": {
-		"message": "Eroare la inițializarea Revoria"
+		"message": "Eroare la inițializarea Levoria"
 	},
 	"instance.settings.tabs.installation.unlink.description": {
 		"message": "Această instanță este legată de un pachet de mod, ceea ce înseamnă că modurile nu pot fi actualizate și nu puteți schimba încărcătorul de mod sau versiunea Minecraft. Deconectarea va deconecta definitiv această instanță de la pachetul de mod."
@@ -2988,7 +2988,7 @@
 		"message": "Prompt"
 	},
 	"settings.privacy.telemetry.description": {
-		"message": "Modrinth colectează date de analiză și utilizare anonimizate pentru a îmbunătăți experiența utilizatorului și pentru a vă personaliza experiența. Prin dezactivarea acestei opțiuni, renunțați și datele dumneavoastră nu vor mai fi colectate."
+		"message": "Levoria colectează date de analiză și utilizare anonimizate pentru a îmbunătăți experiența utilizatorului și pentru a vă personaliza experiența. Prin dezactivarea acestei opțiuni, renunțați și datele dumneavoastră nu vor mai fi colectate."
 	},
 	"button.unlink-modpack": {
 		"defaultMessage": "Deconectați pachetul de mod"
@@ -3513,7 +3513,7 @@
 		"defaultMessage": "Permite"
 	},
 	"settings.appearance.color-theme.description": {
-		"message": "Selectați tema de culoare preferată pentru aplicația Modrinth."
+		"message": "Selectați tema de culoare preferată pentru aplicația Levoria."
 	},
 	"tag.category.potato": {
 		"defaultMessage": "Cartof"
@@ -3603,7 +3603,7 @@
 		"message": "Introdu inaltimea..."
 	},
 	"app.revoria-update.body": {
-		"message": "Revoria v{latestVersion} este disponibil pe GitHub. În prezent sunteți pe v{currentVersion}."
+		"message": "Levoria v{latestVersion} este disponibil pe GitHub. În prezent sunteți pe v{currentVersion}."
 	},
 	"instance.server-modal.address": {
 		"message": "Adresa"
@@ -3624,7 +3624,7 @@
 		"message": "Mai multe opțiuni"
 	},
 	"modal.open-in-app.get-app": {
-		"defaultMessage": "Obțineți aplicația Modrinth"
+		"defaultMessage": "Obțineți aplicația Levoria"
 	},
 	"instance.logs.crash.endpoint": {
 		"message": "Punct final"
@@ -3807,7 +3807,7 @@
 		"defaultMessage": "Backup manual"
 	},
 	"nags.add-links.description": {
-		"defaultMessage": "Adăugați orice linkuri relevante vizate în afara Modrinth, cum ar fi codul sursă, un instrument de urmărire a problemelor sau o invitație Discord."
+		"defaultMessage": "Adăugați orice linkuri relevante vizate în afara Levoria, cum ar fi codul sursă, un instrument de urmărire a problemelor sau o invitație Discord."
 	},
 	"maintenance.action.folder": {
 		"message": "Pliant"
@@ -3816,7 +3816,7 @@
 		"defaultMessage": "Depozitare"
 	},
 	"app.settings.footer.version": {
-		"message": "Revoria {version}"
+		"message": "Levoria {version}"
 	},
 	"instance.mods.empty.title": {
 		"message": "Nu ați adăugat încă niciun conținut la această instanță."
@@ -3876,7 +3876,7 @@
 		"defaultMessage": "Păstrați fișierele actualizate atunci când serverul se schimbă"
 	},
 	"app.update-toast.body.metered": {
-		"message": "Revoria v{version} is available now! Since you're on a metered network, we didn't automatically download it."
+		"message": "Levoria v{version} is available now! Since you're on a metered network, we didn't automatically download it."
 	},
 	"instance.filter.updates-available": {
 		"message": "Actualizări disponibile"
@@ -4041,7 +4041,7 @@
 		"message": "Curățare finalizată"
 	},
 	"settings.privacy.discord-rpc.description": {
-		"message": "Gestionează integrarea Discord Rich Presence. Dezactivarea acestui lucru va face ca „Modrinth” să nu mai apară ca joc sau aplicație pe care o utilizați în profilul dvs. Discord."
+		"message": "Gestionează integrarea Discord Rich Presence. Dezactivarea acestui lucru va face ca „Levoria” să nu mai apară ca joc sau aplicație pe care o utilizați în profilul dvs. Discord."
 	},
 	"label.notifications": {
 		"defaultMessage": "Notificări"
@@ -4170,7 +4170,7 @@
 		"message": "Salva"
 	},
 	"app.update-toast.body.download-complete": {
-		"message": "Revoria v{version} a fost descarcata complet. Reporneste launcherul acum pentru a aplica actualizarea sau va fi instalata automat cand il inchizi."
+		"message": "Levoria v{version} a fost descarcata complet. Reporneste launcherul acum pentru a aplica actualizarea sau va fi instalata automat cand il inchizi."
 	},
 	"instance.index.installing": {
 		"message": "Se instalează..."
@@ -4566,7 +4566,7 @@
 		"defaultMessage": "Nume de fișiere"
 	},
 	"error-modal.migration.backup-text": {
-		"message": "Dacă niciunul dintre pașii de mai sus nu vă ajută, puteți încerca să salvați o copie a fișierului app.db într-o locație sigură, cum ar fi %appdata%\\Roaming\\Revoria pe Windows sau ~/Library/Application Support/Revoria pe macOS, apoi ștergeți fișierul original și lăsați aplicația să recreeze fișierul bazei de date. Rețineți că acest lucru poate cauza pierderi de date în interiorul aplicației, așa că asigurați-vă că faceți o copie de rezervă a datelor de lansare înainte de a aplica aceste remedieri."
+		"message": "Dacă niciunul dintre pașii de mai sus nu vă ajută, puteți încerca să salvați o copie a fișierului app.db într-o locație sigură, cum ar fi %appdata%\\Roaming\\Levoria pe Windows sau ~/Library/Application Support/Levoria pe macOS, apoi ștergeți fișierul original și lăsați aplicația să recreeze fișierul bazei de date. Rețineți că acest lucru poate cauza pierderi de date în interiorul aplicației, așa că asigurați-vă că faceți o copie de rezervă a datelor de lansare înainte de a aplica aceste remedieri."
 	},
 	"instance.settings.tabs.java.java-installation": {
 		"message": "Instalare Java"
@@ -4782,7 +4782,7 @@
 		"defaultMessage": "Conținut personalizat"
 	},
 	"settings.privacy.personalized-ads.description": {
-		"message": "Furnizorul de reclame al lui Modrinth, Aditude, afișează reclame în funcție de preferințele dvs. Prin dezactivarea acestei opțiuni, renunțați și anunțurile nu vor mai fi afișate în funcție de interesele dvs."
+		"message": "Furnizorul de reclame al lui Levoria, Aditude, afișează reclame în funcție de preferințele dvs. Prin dezactivarea acestei opțiuni, renunțați și anunțurile nu vor mai fi afișate în funcție de interesele dvs."
 	},
 	"search.filter_type.environment.server": {
 		"defaultMessage": "Server"
@@ -4872,7 +4872,7 @@
 		"message": "Opțiuni de instanță implicite"
 	},
 	"app.survey.body": {
-		"message": "V-ar deranja să răspundeți la câteva întrebări despre experiența dvs. cu aplicația Modrinth?"
+		"message": "V-ar deranja să răspundeți la câteva întrebări despre experiența dvs. cu aplicația Levoria?"
 	},
 	"tag.category.blocks": {
 		"defaultMessage": "Blocuri"
@@ -5109,7 +5109,7 @@
 		"defaultMessage": "Platforme"
 	},
 	"app.update-toast.body": {
-		"message": "Revoria v{version} is ready to install! Reload to update now, or automatically when you close Revoria."
+		"message": "Levoria v{version} is ready to install! Reload to update now, or automatically when you close Levoria."
 	},
 	"button.continue": {
 		"defaultMessage": "Continua"
@@ -5190,7 +5190,7 @@
 		"defaultMessage": "Nu a fost găsit niciun conținut"
 	},
 	"error-modal.directory-move-generic-text": {
-		"message": "Revoria nu poate migra în noul director pe care l-ați selectat. Contactați asistența pentru ajutor sau anulați schimbarea directorului."
+		"message": "Levoria nu poate migra în noul director pe care l-ați selectat. Contactați asistența pentru ajutor sau anulați schimbarea directorului."
 	},
 	"payment-method.gift-card": {
 		"defaultMessage": "Card cadou"
@@ -5295,7 +5295,7 @@
 		"message": "Vezi profilul"
 	},
 	"modal.open-in-app.title": {
-		"defaultMessage": "Deschiderea aplicației Modrinth"
+		"defaultMessage": "Deschiderea aplicației Levoria"
 	},
 	"grid-display.option.game-version": {
 		"message": "Versiunea jocului"
@@ -5544,7 +5544,7 @@
 		"message": "Poate fi diferit de numele de utilizator Minecraft!"
 	},
 	"modal.open-in-app.opening-automatically": {
-		"defaultMessage": "Aplicația Modrinth se va deschide automat..."
+		"defaultMessage": "Aplicația Levoria se va deschide automat..."
 	},
 	"project.settings.environment.singleplayer.description": {
 		"defaultMessage": "Funcționează doar în Singleplayer sau când nu este conectat la un server Multiplayer."
@@ -5676,7 +5676,7 @@
 		"defaultMessage": "{cpus} CPU partajate"
 	},
 	"project.settings.environment.notice.review-options.description": {
-		"defaultMessage": "Tocmai am revizuit sistemul Environments pe Modrinth și noi opțiuni sunt acum disponibile. Vă rugăm să vă asigurați că opțiunea corectă este selectată mai jos și apoi faceți clic pe „Verificați” când ați terminat!"
+		"defaultMessage": "Tocmai am revizuit sistemul Environments pe Levoria și noi opțiuni sunt acum disponibile. Vă rugăm să vă asigurați că opțiunea corectă este selectată mai jos și apoi faceți clic pe „Verificați” când ați terminat!"
 	},
 	"settings.resource.purge-cache.confirm.title": {
 		"message": "Sigur doriți să curățați memoria cache?"
@@ -5736,7 +5736,7 @@
 		"message": "Trimite o comandă"
 	},
 	"console.base.server-empty.top": {
-		"message": "Bine ai venit pe serverul tău Modrinth!"
+		"message": "Bine ai venit pe serverul tău Levoria!"
 	},
 	"console.base.server-empty.bottom": {
 		"message": "Apasă butonul verde de pornire pentru a porni serverul!"
@@ -5799,7 +5799,7 @@
 		"message": "Schimbați versiunea"
 	},
 	"app.revoria-update.header": {
-		"message": "Noua versiune Revoria disponibilă!"
+		"message": "Noua versiune Levoria disponibilă!"
 	},
 	"settings.default-instance.java-arguments.title": {
 		"message": "Argumente Java"
@@ -5874,7 +5874,7 @@
 		"message": "Teme"
 	},
 	"settings.themes.color-theme.description": {
-		"message": "Alege tema de culoare preferata pentru Revoria."
+		"message": "Alege tema de culoare preferata pentru Levoria."
 	},
 	"settings.display.theme.sapphire": {
 		"message": "Safir"
@@ -6072,13 +6072,13 @@
 		"message": "Server Discord"
 	},
 	"app.update-toast.body.auto-download": {
-		"message": "Revoria v{version} se descarca in fundal. Te vom anunta cand actualizarea este gata de instalare."
+		"message": "Levoria v{version} se descarca in fundal. Te vom anunta cand actualizarea este gata de instalare."
 	},
 	"app.update-toast.title.downloading": {
 		"message": "Se descarca actualizarea"
 	},
 	"app.update-toast.body.downloading": {
-		"message": "Se descarca Revoria v{version}. Poti continua sa folosesti launcherul intre timp."
+		"message": "Se descarca Levoria v{version}. Poti continua sa folosesti launcherul intre timp."
 	},
 	"app.update-toast.progress": {
 		"message": "{percent}% descarcat"
@@ -6266,7 +6266,7 @@
 	"settings.theme-studio.copy-json": "Copiază JSON",
 	"settings.theme-studio.delete-theme": "Șterge",
 	"settings.theme-studio.active": "Activă",
-	"settings.theme-studio.import-failed": "Acest fișier nu este o temă Revoria validă.",
+	"settings.theme-studio.import-failed": "Acest fișier nu este o temă Levoria validă.",
 	"settings.theme-studio.saved": "Tema a fost salvată.",
 	"settings.theme-studio.copied": "JSON-ul temei a fost copiat.",
 	"settings.theme-studio.canvas": "Fundal",
