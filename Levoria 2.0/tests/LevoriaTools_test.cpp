@@ -63,6 +63,11 @@ private slots:
         auto* servers = widget.findChild<QCheckBox*>("syncToggleSyncmultiplayerservers");
         QVERIFY(packs && servers);
         QVERIFY(!widget.property("syncPreferencesDirty").toBool());
+        QVERIFY(!packs->isChecked());
+        QTest::mouseClick(packs, Qt::LeftButton, Qt::NoModifier, QPoint(packs->width() - 2, packs->height() / 2));
+        QVERIFY(packs->isChecked());
+        QTest::mouseClick(packs, Qt::LeftButton, Qt::NoModifier, QPoint(1, packs->height() / 2));
+        QVERIFY(!packs->isChecked());
         packs->setChecked(true); servers->setChecked(true);
         QTRY_VERIFY(packs->property("knobPosition").toReal() > 0.99);
         packs->setChecked(false); QTRY_VERIFY(packs->property("knobPosition").toReal() < 0.01);

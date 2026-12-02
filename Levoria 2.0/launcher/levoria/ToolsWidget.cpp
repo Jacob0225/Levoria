@@ -70,6 +70,8 @@ public:
     QSize sizeHint() const override { return {46, 26}; }
 
 protected:
+    bool hitButton(const QPoint& position) const override { return rect().contains(position); }
+
     void paintEvent(QPaintEvent*) override
     {
         QPainter painter(this);
@@ -85,10 +87,6 @@ protected:
         painter.setPen(Qt::NoPen);
         painter.setBrush(isEnabled() ? (m_position > 0.5 ? QColor(Qt::white) : offKnob) : palette().color(QPalette::Mid));
         painter.drawEllipse(QRectF(knobX, 5, 16, 16));
-        if (hasFocus()) {
-            QPen focus(palette().color(QPalette::Highlight)); focus.setWidth(1); painter.setPen(focus); painter.setBrush(Qt::NoBrush);
-            painter.drawRoundedRect(QRectF(0.5, 0.5, 45, 25), 12, 12);
-        }
     }
 
 private:
