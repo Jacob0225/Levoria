@@ -479,7 +479,7 @@ void MainWindow::buildLibraryShell()
     ui->horizontalLayout->removeWidget(view);
     auto* rail = new QFrame(ui->centralWidget);
     rail->setObjectName("navigationRail");
-    rail->setFixedWidth(76);
+    rail->setFixedWidth(102);
     auto* nav = new QVBoxLayout(rail);
     nav->setContentsMargins(10, 16, 10, 16);
     nav->setSpacing(8);
@@ -498,7 +498,7 @@ void MainWindow::buildLibraryShell()
         button->setAccessibleName(label);
         button->setIcon(QIcon(new LevoriaNavigationIcon(icon)));
         button->setIconSize(QSize(24, 24));
-        button->setFixedSize(56, 54);
+        button->setFixedSize(82, 58);
         button->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
         connect(button, &QToolButton::clicked, this, activate);
         nav->addWidget(button);
@@ -605,13 +605,13 @@ void MainWindow::buildLibraryShell()
     nav->addStretch();
     navButton(tr("New"), "new", [this] { ui->actionAddInstance->trigger(); });
     navButton(tr("Settings"), "settings", [this] { ui->actionSettings->trigger(); });
-    navButton(tr("Help"), "help", [this] { ui->helpMenu->popup(mapToGlobal(QPoint(76, height() - 160))); });
+    navButton(tr("Help"), "help", [this] { ui->helpMenu->popup(mapToGlobal(QPoint(108, height() - 160))); });
     auto* railScroll = new QScrollArea(ui->centralWidget);
     railScroll->setObjectName("navigationScroll");
     railScroll->setFrameShape(QFrame::NoFrame);
     railScroll->setWidgetResizable(true);
     railScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    railScroll->setFixedWidth(86);
+    railScroll->setFixedWidth(112);
     railScroll->setWidget(rail);
     ui->horizontalLayout->addWidget(railScroll);
 

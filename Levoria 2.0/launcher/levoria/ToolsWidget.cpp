@@ -27,6 +27,7 @@
 #include <QListWidget>
 #include <QMessageBox>
 #include <QPlainTextEdit>
+#include <QPainter>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSettings>
@@ -46,6 +47,39 @@
 
 namespace Levoria {
 namespace {
+class ToggleSwitch final : public QCheckBox {
+public:
+    explicit ToggleSwitch(QWidget* parent = nullptr) : QCheckBox(parent)
+    {
+        setCursor(Qt::PointingHandCursor);
+        setFixedSize(46, 26);
+        setFocusPolicy(Qt::StrongFocus);
+        connect(this, &QCheckBox::toggled, this, qOverload<>(&ToggleSwitch::update));
+    }
+
+    QSize sizeHint() const override { return {46, 26}; }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        const QRectF track(1, 3, 44, 20);
+        const QColor off = palette().color(QPalette::Midlight);
+        const QColor on = palette().color(QPalette::Highlight);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(isChecked() ? on : off);
+        painter.drawRoundedRect(track, 10, 10);
+        const qreal knobX = isChecked() ? 25.0 : 5.0;
+        painter.setBrush(isEnabled() ? QColor(Qt::white) : palette().color(QPalette::Mid));
+        painter.drawEllipse(QRectF(knobX, 5, 16, 16));
+        if (hasFocus()) {
+            QPen focus(palette().color(QPalette::Highlight)); focus.setWidth(1); painter.setPen(focus); painter.setBrush(Qt::NoBrush);
+            painter.drawRoundedRect(QRectF(0.5, 0.5, 45, 25), 12, 12);
+        }
+    }
+};
+
 QPushButton* button(const QString& text, QBoxLayout* layout, const std::function<void()>& callback)
 {
     auto* b = new QPushButton(text);
@@ -455,9 +489,7 @@ QWidget* ToolsWidget::syncPage()
         auto* explanation = new QLabel(detail); explanation->setWordWrap(true); explanation->setProperty("syncDescription", true);
         text->addWidget(name); text->addWidget(explanation); line->addLayout(text, 1);
         if (editable) { auto* editButton = new QPushButton(tr("Edit")); editButton->setAccessibleName(tr("Edit %1").arg(title)); connect(editButton, &QPushButton::clicked, page, edit); line->addWidget(editButton); }
-        auto* toggle = new QCheckBox; toggle->setObjectName("syncToggle" + title.simplified().remove(' ')); toggle->setChecked(checked); toggle->setAccessibleName(title);
-        toggle->setStyleSheet("QCheckBox::indicator { width: 42px; height: 22px; border: 1px solid palette(mid); border-radius: 11px; background: palette(base); }"
-                              "QCheckBox::indicator:checked { background: palette(highlight); border-color: palette(highlight); }");
+        auto* toggle = new ToggleSwitch; toggle->setObjectName("syncToggle" + title.simplified().remove(' ')); toggle->setChecked(checked); toggle->setAccessibleName(title);
         line->addWidget(toggle);
         layout->addWidget(row); return toggle;
     };
