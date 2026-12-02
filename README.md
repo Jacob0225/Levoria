@@ -2,6 +2,10 @@
 
 > A modern Minecraft launcher focused on performance, customization, and giving users complete control over their experience.
 
+## Levoria 2.0
+
+The C++/Qt Levoria 2.0 source is available in the [`Levoria 2.0`](./Levoria%202.0) folder. It keeps Prism Launcher's launcher core while providing Levoria's redesigned library, embedded Discover, Screenshots, Sync, Friends, themes, and official Horizon integration.
+
 # About
 
 **Levoria** is a Minecraft launcher built upon the work of **Revoria**, which itself originated as a fork of **AstralRinth**. Which adds a QoL features!

@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+#include <QJsonDocument>
+#include <QJsonObject>
+namespace Levoria {
+inline QJsonObject defaultV1Palette() { return QJsonDocument::fromJson(R"THEME({"surface1": "#0b0d10", "surface2": "#101317", "surface3": "#151a1f", "surface4": "#1b2128", "surface5": "#242c35", "raisedBg": "#151a1f", "raisedBgHover": "#202731", "buttonBg": "#1b2128", "buttonBgOpacity": 100.0, "buttonBgHover": "#242c35", "buttonBgActive": "#2b3440", "buttonBorder": "#2f3946", "buttonBorderOpacity": 9.0, "buttonSelected": "#1BD96A", "buttonSelectedOpacity": 16.0, "buttonSelectedText": "#08110F", "divider": "#2f3946", "textPrimary": "#f3f7fa", "textDefault": "#b8c1cc", "textSecondary": "#96a1ad", "brand": "#1bd96a", "brandHighlight": "#1BD96A", "brandHighlightOpacity": 18.0, "brandShadow": "#1BD96A", "brandShadowOpacity": 28.0, "brandGradientStart": "#1BD96A", "brandGradientStartOpacity": 18.0, "brandGradientEnd": "#1BD96A", "brandGradientEndOpacity": 8.0, "brandGradientStrongStart": "#0B0D10", "brandGradientStrongStartOpacity": 74.0, "brandGradientStrongEnd": "#1BD96A", "brandGradientStrongEndOpacity": 10.0, "brandGradientBorderColor": "#1BD96A", "brandGradientBorderOpacity": 12.0, "loadingBarEnd": "#70FFAE", "success": "#1BD96A", "warning": "#FFA347", "danger": "#FF496E", "info": "#4A9EFF", "utility": "#BC3FBC", "brandTintStrength": 18.0, "glassTint": "#0b0d10", "glassBorderColor": "#FFFFFF", "glassOpacity": 70.0, "glassStrongOpacity": 86.0, "glassBorderOpacity": 8.0})THEME").object(); }
+}

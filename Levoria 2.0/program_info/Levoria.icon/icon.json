@@ -1,0 +1,28 @@
+{
+  "color-space-for-untagged-svg-colors": "srgb",
+  "fill": {
+    "solid": "extended-gray:0.00000,0.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "levoria.png",
+          "name": "Levoria",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
