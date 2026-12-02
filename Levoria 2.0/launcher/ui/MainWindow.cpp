@@ -695,24 +695,6 @@ void MainWindow::buildLibraryShell()
     auto* libraryBody = new QHBoxLayout;
     libraryBody->addWidget(view, 1);
     column->addLayout(libraryBody, 1);
-    auto* selection = new QFrame(content);
-    selection->setObjectName("selectionBar");
-    auto* actions = new QGridLayout(selection);
-    actions->setContentsMargins(12, 8, 12, 8);
-    actions->setSpacing(6);
-    auto* selectedTitle = new QLabel(tr("Select an instance to manage it"), selection);
-    selectedTitle->setObjectName("selectedInstanceTitle");
-    selectedTitle->setMinimumWidth(0);
-    selectedTitle->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
-    actions->addWidget(selectedTitle, 0, 0, 1, 5);
-    auto updateSelection = [this, selectedTitle] {
-        selectedTitle->setText(m_selectedInstance ? m_selectedInstance->name() : tr("Select an instance to manage it"));
-    };
-    connect(view->selectionModel(), &QItemSelectionModel::currentChanged, this, updateSelection);
-    connect(proxymodel, &QAbstractItemModel::dataChanged, this, updateSelection);
-    connect(proxymodel, &QAbstractItemModel::modelReset, this, updateSelection);
-    updateSelection();
-    column->addWidget(selection);
     auto* sidebar = new QFrame(content);
     sidebar->setObjectName("instanceActionSidebar");
     auto* sidebarLayout = new QVBoxLayout(sidebar);
@@ -749,14 +731,12 @@ void MainWindow::buildLibraryShell()
         auto* sidebarButton = makeActionButton(entry.first, entry.second, sidebar, "sidebar_");
         sidebarButton->setToolButtonStyle(Qt::ToolButtonTextOnly);
         sidebarLayout->addWidget(sidebarButton);
-        actions->addWidget(makeActionButton(entry.first, entry.second, selection, "bottom_"), 1 + i / 5, i % 5);
         if (i == 1) {
             auto* separator = new QFrame(sidebar);
             separator->setFrameShape(QFrame::HLine);
             sidebarLayout->addWidget(separator);
         }
     }
-    for (int i = 0; i < 5; ++i) actions->setColumnStretch(i, 1);
     sidebarLayout->addStretch();
     auto* sidebarScroll = new QScrollArea(content);
     sidebarScroll->setObjectName("instanceActionScroll");
@@ -767,14 +747,12 @@ void MainWindow::buildLibraryShell()
     sidebarScroll->setMinimumWidth(qMax(180, sidebar->sizeHint().width() + 18));
     sidebarScroll->setMaximumWidth(sidebarScroll->minimumWidth());
     libraryBody->addWidget(sidebarScroll);
-    auto placeActions = [this, selection, sidebarScroll] {
-        const bool right = APPLICATION->settings()->get("LibraryActionPosition").toString() != "bottom";
-        selection->setVisible(!right);
-        sidebarScroll->setVisible(right);
+    auto updateLibraryAppearance = [this, sidebarScroll] {
+        sidebarScroll->setVisible(true);
         view->setCardLayout(APPLICATION->settings()->get("LibraryCompactCards").toBool());
     };
-    connect(APPLICATION, &Application::globalSettingsApplied, this, placeActions);
-    placeActions();
+    connect(APPLICATION, &Application::globalSettingsApplied, this, updateLibraryAppearance);
+    updateLibraryAppearance();
     pageStack->addWidget(content);
     pageStack->addWidget(toolSurface);
     pageStack->addWidget(discoverSurface);

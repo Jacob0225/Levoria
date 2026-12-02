@@ -106,7 +106,6 @@ void AppearanceWidget::applySettings()
 {
     SettingsObject* settings = APPLICATION->settings();
     if (!m_themesOnly) {
-        settings->set("LibraryActionPosition", m_ui->libraryActionPosition->currentIndex() == 1 ? "bottom" : "right");
         settings->set("LibraryCompactCards", m_ui->libraryCompactCards->isChecked());
     }
     QString consoleFontFamily = m_ui->consoleFont->currentFont().family();
@@ -125,7 +124,6 @@ void AppearanceWidget::applySettings()
 void AppearanceWidget::loadSettings()
 {
     SettingsObject* settings = APPLICATION->settings();
-    m_ui->libraryActionPosition->setCurrentIndex(settings->get("LibraryActionPosition").toString() == "bottom" ? 1 : 0);
     m_ui->libraryCompactCards->setChecked(settings->get("LibraryCompactCards").toBool());
     QString fontFamily = settings->get("ConsoleFont").toString();
     QFont consoleFont(fontFamily);

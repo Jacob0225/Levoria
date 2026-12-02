@@ -155,8 +155,7 @@ int main(int argc, char** argv)
                 widget->findChild<QComboBox*>("libraryActionPosition")) { app.exit(3); return; }
             AppearanceWidget appearance(false);
             auto* compact = appearance.findChild<QCheckBox*>("libraryCompactCards");
-            auto* position = appearance.findChild<QComboBox*>("libraryActionPosition");
-            if (!compact || !position) { app.exit(45); return; }
+            if (!compact || appearance.findChild<QComboBox*>("libraryActionPosition")) { app.exit(45); return; }
             auto applyAppearance = [&] { appearance.applySettings(); app.globalSettingsApplied(); QApplication::processEvents(); };
 
             const int originalCount = view->model()->rowCount();
@@ -188,12 +187,10 @@ int main(int argc, char** argv)
             QApplication::processEvents();
             if (!directory.isEmpty()) widget->grab().save(QDir(directory).filePath("main-window.png"));
             auto* sidebar = widget->findChild<QWidget*>("instanceActionSidebar");
-            auto* bottomBar = widget->findChild<QWidget*>("selectionBar");
-            if (!position || !sidebar || !bottomBar) { app.exit(45); return; }
-            position->setCurrentIndex(0);
+            if (!sidebar || widget->findChild<QWidget*>("selectionBar")) { app.exit(45); return; }
             applyAppearance();
             QApplication::processEvents();
-            if (!sidebar->isVisible() || bottomBar->isVisible() || app.settings()->get("LibraryActionPosition") != "right" ||
+            if (!sidebar->isVisible() ||
                 sidebar->mapTo(widget, QPoint()).x() < view->mapTo(widget, QPoint(view->width(), 0)).x()) { app.exit(46); return; }
             const QStringList sidebarOrder{"Launch", "Kill", "Edit", "Change Group", "Folder", "Export", "Copy", "Delete", "Create Shortcut"};
             const auto sidebarButtons = sidebar->findChildren<QToolButton*>();
@@ -218,29 +215,9 @@ int main(int argc, char** argv)
             if (!directory.isEmpty()) widget->grab().save(QDir(directory).filePath("library-right-actions.png"));
             widget->resize(860, 580); QApplication::processEvents();
             if (!directory.isEmpty()) widget->grab().save(QDir(directory).filePath("library-right-small.png"));
-            position->setCurrentIndex(1);
-            applyAppearance();
-            widget->resize(1180, 780); QApplication::processEvents();
-            if (sidebar->isVisible() || !bottomBar->isVisible() || app.settings()->get("LibraryActionPosition") != "bottom") { app.exit(49); return; }
-            const auto bottomButtons = bottomBar->findChildren<QToolButton*>();
-            if (bottomButtons.size() != sidebarButtons.size()) { app.exit(51); return; }
-            for (int i = 0; i < bottomButtons.size(); ++i) {
-                auto* button = bottomButtons[i];
-                if (button->defaultAction() != sidebarButtons[i]->defaultAction() || button->text() != sidebarOrder[i] || !button->isVisible()) { app.exit(52); return; }
-                if (auto* menu = button->defaultAction()->menu()) {
-                    auto opened = std::make_shared<bool>(false);
-                    QTimer::singleShot(0, menu, [menu, opened] { *opened = menu->isVisible(); menu->close(); });
-                    button->showMenu(); QApplication::processEvents();
-                    if (!*opened) { app.exit(53); return; }
-                }
-            }
             AppearanceWidget reloadedAppearance(false);
-            if (reloadedAppearance.findChild<QComboBox*>("libraryActionPosition")->currentIndex() != 1 ||
+            if (reloadedAppearance.findChild<QComboBox*>("libraryActionPosition") ||
                 reloadedAppearance.findChild<QCheckBox*>("libraryCompactCards")->isChecked()) { app.exit(54); return; }
-            if (!directory.isEmpty()) widget->grab().save(QDir(directory).filePath("library-bottom-actions.png"));
-            widget->resize(860, 580); QApplication::processEvents();
-            if (!directory.isEmpty()) widget->grab().save(QDir(directory).filePath("library-bottom-small.png"));
-            for (auto* button : bottomButtons) if (!bottomBar->rect().contains(button->mapTo(bottomBar, button->rect().bottomRight()))) { app.exit(55); return; }
             widget->resize(1180, 780); QApplication::processEvents();
             appearance.resize(780, 760);
             if (!directory.isEmpty()) appearance.grab().save(QDir(directory).filePath("appearance-library.png"));

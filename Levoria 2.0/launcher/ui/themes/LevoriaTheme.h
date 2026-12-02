@@ -48,7 +48,7 @@ public:
             QLabel#instanceHeading { font-size: 20pt; font-weight: 700; }
             QLabel#breadcrumb { color: #96a1ad; }
             QLabel#settingsPageTitle { font-size: 19pt; font-weight: 700; }
-            QFrame#selectionBar, QFrame#instanceActionSidebar { background: #151a1f; border: 1px solid #242c35; border-radius: 12px; }
+            QFrame#instanceActionSidebar { background: #151a1f; border: 1px solid #242c35; border-radius: 12px; }
             QFrame#instanceActionSidebar QToolButton { text-align: left; padding: 5px 7px; }
             QLabel#selectedInstanceTitle { font-weight: 600; }
             QToolButton#primaryButton { background: #42e686; color: PRIMARYTEXT; border: 0; font-weight: 600; padding: 10px 16px; }
