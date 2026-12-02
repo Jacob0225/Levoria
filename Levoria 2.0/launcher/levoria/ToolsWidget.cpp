@@ -41,6 +41,7 @@
 #include <QHeaderView>
 #include <QTimer>
 #include <QTreeView>
+#include <QVariantAnimation>
 #include <QUuid>
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrentRun>
@@ -54,7 +55,16 @@ public:
         setCursor(Qt::PointingHandCursor);
         setFixedSize(46, 26);
         setFocusPolicy(Qt::StrongFocus);
-        connect(this, &QCheckBox::toggled, this, qOverload<>(&ToggleSwitch::update));
+        setProperty("knobPosition", m_position);
+        m_animation = new QVariantAnimation(this);
+        m_animation->setDuration(160);
+        m_animation->setEasingCurve(QEasingCurve::OutCubic);
+        connect(m_animation, &QVariantAnimation::valueChanged, this, [this](const QVariant& value) {
+            m_position = value.toReal(); setProperty("knobPosition", m_position); update();
+        });
+        connect(this, &QCheckBox::toggled, this, [this](bool checked) {
+            m_animation->stop(); m_animation->setStartValue(m_position); m_animation->setEndValue(checked ? 1.0 : 0.0); m_animation->start();
+        });
     }
 
     QSize sizeHint() const override { return {46, 26}; }
@@ -65,19 +75,25 @@ protected:
         QPainter painter(this);
         painter.setRenderHint(QPainter::Antialiasing);
         const QRectF track(1, 3, 44, 20);
-        const QColor off = palette().color(QPalette::Midlight);
+        const QColor off = palette().color(QPalette::Base);
         const QColor on = palette().color(QPalette::Highlight);
-        painter.setPen(Qt::NoPen);
+        painter.setPen(QPen(isChecked() ? on : palette().color(QPalette::Mid), 1));
         painter.setBrush(isChecked() ? on : off);
         painter.drawRoundedRect(track, 10, 10);
-        const qreal knobX = isChecked() ? 25.0 : 5.0;
-        painter.setBrush(isEnabled() ? QColor(Qt::white) : palette().color(QPalette::Mid));
+        const qreal knobX = 5.0 + (20.0 * m_position);
+        QColor offKnob = palette().color(QPalette::Text); offKnob.setAlpha(165);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(isEnabled() ? (m_position > 0.5 ? QColor(Qt::white) : offKnob) : palette().color(QPalette::Mid));
         painter.drawEllipse(QRectF(knobX, 5, 16, 16));
         if (hasFocus()) {
             QPen focus(palette().color(QPalette::Highlight)); focus.setWidth(1); painter.setPen(focus); painter.setBrush(Qt::NoBrush);
             painter.drawRoundedRect(QRectF(0.5, 0.5, 45, 25), 12, 12);
         }
     }
+
+private:
+    QVariantAnimation* m_animation = nullptr;
+    qreal m_position = 0.0;
 };
 
 QPushButton* button(const QString& text, QBoxLayout* layout, const std::function<void()>& callback)

@@ -64,6 +64,9 @@ private slots:
         QVERIFY(packs && servers);
         QVERIFY(!widget.property("syncPreferencesDirty").toBool());
         packs->setChecked(true); servers->setChecked(true);
+        QTRY_VERIFY(packs->property("knobPosition").toReal() > 0.99);
+        packs->setChecked(false); QTRY_VERIFY(packs->property("knobPosition").toReal() < 0.01);
+        packs->setChecked(true); QTRY_VERIFY(packs->property("knobPosition").toReal() > 0.99);
         widget.findChild<QListWidget*>("syncInstances")->item(0)->setCheckState(Qt::Checked);
         for (auto* b : widget.findChildren<QPushButton*>()) if (b->text() == "Save") b->click();
         QVERIFY(!widget.property("syncPreferencesDirty").toBool());
