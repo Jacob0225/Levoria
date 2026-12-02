@@ -51,9 +51,9 @@ public:
             QFrame#instanceActionSidebar { background: #151a1f; border: 1px solid #242c35; border-radius: 12px; }
             QFrame#instanceActionSidebar QToolButton { text-align: left; padding: 5px 7px; }
             QLabel#selectedInstanceTitle { font-weight: 600; }
-            QToolButton#primaryButton { background: #42e686; color: PRIMARYTEXT; border: 0; font-weight: 600; padding: 10px 16px; }
-            QToolButton#primaryButton:hover { background: #42e686; border: 1px solid #f3f7fa; }
-            QToolButton#primaryButton:disabled { background: #242c35; color: #616472; }
+            QToolButton#primaryButton, QPushButton#primaryButton { background: #42e686; color: PRIMARYTEXT; border: 0; font-weight: 600; padding: 10px 16px; }
+            QToolButton#primaryButton:hover, QPushButton#primaryButton:hover { background: #42e686; border: 1px solid #f3f7fa; }
+            QToolButton#primaryButton:disabled, QPushButton#primaryButton:disabled { background: #242c35; color: #616472; }
             QListView#settingsNavigation { background: #101317; border: 0; padding: 6px; border-radius: 12px; }
             QListView#settingsNavigation::item { border-radius: 8px; padding: 3px 8px; }
             QListView#settingsNavigation::item:selected { background: #214a35; color: #42e686; }

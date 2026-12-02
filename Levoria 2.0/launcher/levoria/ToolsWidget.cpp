@@ -550,7 +550,8 @@ QWidget* ToolsWidget::syncPage()
         status->setText(tr("Sync preferences saved.")); return true;
     };
     auto* actions = new QHBoxLayout; layout->addLayout(actions);
-    button(tr("Save"), actions, [save] { save(); });
+    auto* saveButton = button(tr("Save"), actions, [save] { save(); });
+    saveButton->setObjectName("primaryButton");
     auto* run = new QPushButton(tr("Save and sync now")); actions->addWidget(run);
     connect(run, &QPushButton::clicked, page, [this, save, status, run, page] {
         auto lease = acquireSyncLease();

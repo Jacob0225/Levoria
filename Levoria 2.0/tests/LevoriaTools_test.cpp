@@ -62,6 +62,8 @@ private slots:
         auto* packs = widget.findChild<QCheckBox*>("syncToggleSyncresourcepacks");
         auto* servers = widget.findChild<QCheckBox*>("syncToggleSyncmultiplayerservers");
         QVERIFY(packs && servers);
+        auto* saveButton = widget.findChild<QPushButton*>("primaryButton");
+        QVERIFY(saveButton && saveButton->text() == "Save");
         QVERIFY(!widget.property("syncPreferencesDirty").toBool());
         QVERIFY(!packs->isChecked());
         QTest::mouseClick(packs, Qt::LeftButton, Qt::NoModifier, QPoint(packs->width() - 2, packs->height() / 2));

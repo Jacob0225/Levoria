@@ -583,22 +583,6 @@ void MainWindow::buildLibraryShell()
             pageStack->setCurrentWidget(toolSurface);
         });
     }
-    auto* social = new Levoria::ModrinthPage(pageStack);
-    connect(social, &Levoria::ModrinthPage::installRequested, this, [this](QString archive, QString name, QString originalInstance) {
-        if (!originalInstance.isEmpty()) {
-            auto* existing = APPLICATION->instances()->getInstanceById(originalInstance);
-            if (!existing || existing->isRunning()) {
-                QMessageBox::information(this, tr("Shared instance"), tr("Stop the instance before updating it."));
-                return;
-            }
-        }
-        QMap<QString, QString> extra{{"pack_id", ""}, {"levoria_shared_copy", originalInstance.isEmpty() ? "true" : "false"}};
-        if (!originalInstance.isEmpty()) extra.insert("original_instance_id", originalInstance);
-        auto* task = new InstanceImportTask(QUrl::fromLocalFile(archive), false, this, extra);
-        task->setName(name);
-        instanceFromInstanceTask(task);
-    });
-    pageButton(tr("Friends"), "accounts", [pageStack, social] { social->selectPage(0); pageStack->setCurrentWidget(social); });
     auto* horizon = new Levoria::HorizonWidget(pageStack);
     auto* horizonNav = pageButton(tr("Horizon"), "worlds", [pageStack, horizon] { pageStack->setCurrentWidget(horizon); });
     horizonNav->setIcon(QIcon(":/horizon/icon.png"));
@@ -737,14 +721,18 @@ void MainWindow::buildLibraryShell()
             sidebarLayout->addWidget(separator);
         }
     }
-    sidebarLayout->addStretch();
+    auto* friendsSeparator = new QFrame(sidebar);
+    friendsSeparator->setFrameShape(QFrame::HLine);
+    sidebarLayout->addWidget(friendsSeparator);
+    auto* friendsPanel = new Levoria::ModrinthPage(sidebar);
+    sidebarLayout->addWidget(friendsPanel, 1);
     auto* sidebarScroll = new QScrollArea(content);
     sidebarScroll->setObjectName("instanceActionScroll");
     sidebarScroll->setWidgetResizable(true);
     sidebarScroll->setFrameShape(QFrame::NoFrame);
     sidebarScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     sidebarScroll->setWidget(sidebar);
-    sidebarScroll->setMinimumWidth(qMax(180, sidebar->sizeHint().width() + 18));
+    sidebarScroll->setMinimumWidth(qMax(260, sidebar->sizeHint().width() + 18));
     sidebarScroll->setMaximumWidth(sidebarScroll->minimumWidth());
     libraryBody->addWidget(sidebarScroll);
     auto updateLibraryAppearance = [this, sidebarScroll] {
@@ -756,7 +744,6 @@ void MainWindow::buildLibraryShell()
     pageStack->addWidget(content);
     pageStack->addWidget(toolSurface);
     pageStack->addWidget(discoverSurface);
-    pageStack->addWidget(social);
     pageStack->addWidget(horizon);
     pageStack->setCurrentWidget(content);
     ui->horizontalLayout->addWidget(pageStack, 1);

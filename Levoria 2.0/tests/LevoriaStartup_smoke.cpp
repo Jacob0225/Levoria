@@ -16,6 +16,7 @@
 #include <QWizard>
 #include <QLineEdit>
 #include <QToolButton>
+#include <QTreeWidget>
 #include <QDebug>
 #include <QTest>
 #include <QSignalSpy>
@@ -193,7 +194,9 @@ int main(int argc, char** argv)
             if (!sidebar->isVisible() ||
                 sidebar->mapTo(widget, QPoint()).x() < view->mapTo(widget, QPoint(view->width(), 0)).x()) { app.exit(46); return; }
             const QStringList sidebarOrder{"Launch", "Kill", "Edit", "Change Group", "Folder", "Export", "Copy", "Delete", "Create Shortcut"};
-            const auto sidebarButtons = sidebar->findChildren<QToolButton*>();
+            QList<QToolButton*> sidebarButtons;
+            for (auto* button : sidebar->findChildren<QToolButton*>())
+                if (button->objectName().startsWith("sidebar_")) sidebarButtons.append(button);
             if (sidebarButtons.size() != sidebarOrder.size()) { app.exit(47); return; }
             for (int i = 0; i < sidebarOrder.size(); ++i) {
                 auto* button = sidebarButtons[i];
@@ -268,11 +271,21 @@ int main(int argc, char** argv)
             if (stack->currentIndex() != 0 || !widget->findChild<QToolButton*>("navLibrary")->isChecked()) { app.exit(33); return; }
             widget->findChild<QToolButton*>("navSync")->click(); QApplication::processEvents();
             if (!directory.isEmpty()) widget->grab().save(QDir(directory).filePath("sync-v1-layout.png"));
-            auto* friends = widget->findChild<QToolButton*>("navFriends");
-            if (!friends || widget->findChild<QToolButton*>("navShared") || widget->findChild<QToolButton*>("navFiles") || widget->findChild<QToolButton*>("navCaptures")) { app.exit(55); return; }
-            friends->click(); QApplication::processEvents();
-            if (stack->currentWidget()->objectName() != "modrinthPage") { app.exit(56); return; }
-            if (!directory.isEmpty()) widget->grab().save(QDir(directory).filePath("navFriends.png"));
+            widget->findChild<QToolButton*>("navLibrary")->click(); QApplication::processEvents();
+            if (widget->findChild<QToolButton*>("navFriends") || widget->findChild<QToolButton*>("navShared") ||
+                widget->findChild<QToolButton*>("navFiles") || widget->findChild<QToolButton*>("navCaptures")) { app.exit(55); return; }
+            auto* friends = widget->findChild<QWidget*>("friendsSidebar");
+            auto* friendSearch = widget->findChild<QLineEdit*>("friendSearch");
+            auto* friendList = widget->findChild<QTreeWidget*>("friendList");
+            auto* addFriend = widget->findChild<QToolButton*>("addFriendButton");
+            if (!friends || !friendSearch || !friendList || !addFriend) { app.exit(56); return; }
+            if (!friends->isVisible()) { app.exit(60); return; }
+            if (friendList->topLevelItemCount() < 2) { app.exit(61); return; }
+            if (friendList->topLevelItem(0)->text(0) != "Online - 0" || friendList->topLevelItem(1)->text(0) != "Offline - 0") {
+                qWarning() << friendList->topLevelItem(0)->text(0) << friendList->topLevelItem(1)->text(0);
+                app.exit(62); return;
+            }
+            if (!directory.isEmpty()) widget->grab().save(QDir(directory).filePath("library-friends-sidebar.png"));
             auto* horizonButton = widget->findChild<QToolButton*>("navHorizon");
             if (!horizonButton) { app.exit(57); return; }
             horizonButton->click(); QApplication::processEvents();
